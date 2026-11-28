@@ -4,7 +4,6 @@
  */
 package implementaciones;
 
-import BOs.IDecisionClienteBO;
 import BOs.IOrdenTransporteBO;
 import DTOS.CotizacionDTO;
 import DTOS.DecisionClienteDTO;
@@ -13,6 +12,7 @@ import DTOS.PropuestaOperativaDTO;
 import DTOS.SolicitudTransporteDTO;
 import BOs.FabricaBO;
 import java.time.LocalDate;
+import java.util.UUID;
 
 /**
  *
@@ -20,11 +20,9 @@ import java.time.LocalDate;
  */
 public class GestorOrden {
 
-    private IDecisionClienteBO decisionBO;
     private IOrdenTransporteBO ordenBO;
 
     public GestorOrden() {
-        this.decisionBO = FabricaBO.crearDecisionClienteBO();
         this.ordenBO = FabricaBO.crearOrdenTransporteBO();
     }
 
@@ -32,7 +30,10 @@ public class GestorOrden {
         DecisionClienteDTO decision = new DecisionClienteDTO();
         decision.setTipoDecision(tipoDecision);
         decision.setObservaciones(observaciones);
-        return decisionBO.guardar(decision);
+        // la decisión ya no se guarda, solo se arma para usarla al crear la orden
+        decision.setIdDecision("DEC-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase());
+        decision.setFechaDecision(LocalDate.now());
+        return decision;
     }
 
     public OrdenTransporteDTO generarOrden(SolicitudTransporteDTO solicitud, PropuestaOperativaDTO propuesta, CotizacionDTO cotizacion) {

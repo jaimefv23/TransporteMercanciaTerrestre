@@ -6,11 +6,9 @@ package BOs;
 
 import BOs.ClienteBO;
 import BOs.CotizacionBO;
-import BOs.DecisionClienteBO;
 import BOs.EvaluacionTrasladoBO;
 import BOs.IClienteBO;
 import BOs.ICotizacionBO;
-import BOs.IDecisionClienteBO;
 import BOs.IEvaluacionTrasladoBO;
 import BOs.IMercanciaBO;
 import BOs.IPropuestaOperativaBO;
@@ -62,10 +60,6 @@ public class FabricaBO {
 
     public static ICotizacionBO crearCotizacionBO() {
         return new CotizacionBO();
-    }
-
-    public static IDecisionClienteBO crearDecisionClienteBO() {
-        return new DecisionClienteBO();
     }
 
     public static IOrdenTransporteBO crearOrdenTransporteBO() {

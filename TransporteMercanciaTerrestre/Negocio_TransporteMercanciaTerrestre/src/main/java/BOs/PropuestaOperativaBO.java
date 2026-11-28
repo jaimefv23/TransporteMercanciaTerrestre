@@ -5,6 +5,7 @@
 package BOs;
 
 import DTOS.PropuestaOperativaDTO;
+import DTOS.RutaDTO;
 import DTOS.TipoUnidadDTO;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -51,7 +52,7 @@ public class PropuestaOperativaBO implements IPropuestaOperativaBO {
         PropuestaOperativaDTO propuesta = new PropuestaOperativaDTO();
         propuesta.setIdPropuesta("PROP-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase());
         propuesta.setFecha(LocalDate.now());
-        propuesta.setRutaSeleccionada(rutaNormalizada);
+        propuesta.setRutaSeleccionada(new RutaDTO(rutaNormalizada, null, null, distancia, tiempo));
         propuesta.setTipoUnidadSugerida(tipoUnidad);
         propuesta.setRequiereSeguroCarga(requiereSeguroCarga);
         propuesta.setDistanciaEstimada(distancia);

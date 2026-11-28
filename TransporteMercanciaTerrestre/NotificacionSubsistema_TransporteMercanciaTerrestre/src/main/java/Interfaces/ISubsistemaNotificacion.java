@@ -2,18 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
-package BOs;
+package Interfaces;
 
-import DTOS.DecisionClienteDTO;
+import DTOSInfraestructura.CorreoDTOInfraestructura;
 
 /**
  *
  * @author Jaime
  */
-public interface IDecisionClienteBO {
+public interface ISubsistemaNotificacion {
     
-    public abstract String generarId();
-
-    public abstract DecisionClienteDTO guardar(DecisionClienteDTO decision);
-
+    public abstract boolean enviarCorreo(CorreoDTOInfraestructura correo);
 }

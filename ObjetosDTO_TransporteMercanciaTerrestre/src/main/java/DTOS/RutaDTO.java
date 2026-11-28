@@ -9,35 +9,54 @@ package DTOS;
  * @author Jaime
  */
 public class RutaDTO {
-    private PuntoTrasladoDTO origen;
-    private PuntoTrasladoDTO destino;
+    
+    private String nombre;
+    private String origen;
+    private String destino;
+    private double distanciaKm;
     private String tiempoEstimado;
-    private double distancia;
 
     public RutaDTO() {
     }
 
-    public RutaDTO(PuntoTrasladoDTO origen, PuntoTrasladoDTO destino, String tiempoEstimado, double distancia) {
+    public RutaDTO(String nombre, String origen, String destino, double distanciaKm, String tiempoEstimado) {
+        this.nombre = nombre;
         this.origen = origen;
         this.destino = destino;
+        this.distanciaKm = distanciaKm;
         this.tiempoEstimado = tiempoEstimado;
-        this.distancia = distancia;
     }
 
-    public PuntoTrasladoDTO getOrigen() {
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getOrigen() {
         return origen;
     }
 
-    public void setOrigen(PuntoTrasladoDTO origen) {
+    public void setOrigen(String origen) {
         this.origen = origen;
     }
 
-    public PuntoTrasladoDTO getDestino() {
+    public String getDestino() {
         return destino;
     }
 
-    public void setDestino(PuntoTrasladoDTO destino) {
+    public void setDestino(String destino) {
         this.destino = destino;
+    }
+
+    public double getDistanciaKm() {
+        return distanciaKm;
+    }
+
+    public void setDistanciaKm(double distanciaKm) {
+        this.distanciaKm = distanciaKm;
     }
 
     public String getTiempoEstimado() {
@@ -48,13 +67,8 @@ public class RutaDTO {
         this.tiempoEstimado = tiempoEstimado;
     }
 
-    public double getDistancia() {
-        return distancia;
+    @Override
+    public String toString() {
+        return "RutaDTO{" + "nombre=" + nombre + ", origen=" + origen + ", destino=" + destino + ", distanciaKm=" + distanciaKm + ", tiempoEstimado=" + tiempoEstimado + '}';
     }
-
-    public void setDistancia(double distancia) {
-        this.distancia = distancia;
-    }
-    
-    
 }

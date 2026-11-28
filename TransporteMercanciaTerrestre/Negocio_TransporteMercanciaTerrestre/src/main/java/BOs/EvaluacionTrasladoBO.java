@@ -3,12 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package BOs;
-
-import Almacen.AlmacenTemporal;
 import DTOS.EvaluacionTrasladoDTO;
 import DTOS.MercanciaDTO;
 import DTOS.SolicitudTransporteDTO;
-import DTOS.TipoUnidadDTO;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -26,12 +23,10 @@ public class EvaluacionTrasladoBO implements IEvaluacionTrasladoBO {
     public static final String ESTADO_VIABLE = "VIABLE";
     public static final String ESTADO_NO_VIABLE = "NO_VIABLE";
 
-    private final AlmacenTemporal almacen;
-
-    EvaluacionTrasladoBO() {
-        this.almacen = AlmacenTemporal.getInstancia();
+    public EvaluacionTrasladoBO() {
     }
 
+    
     @Override
     public EvaluacionTrasladoDTO evaluar(SolicitudTransporteDTO solicitud) {
         if (solicitud == null) {
@@ -69,10 +64,6 @@ public class EvaluacionTrasladoBO implements IEvaluacionTrasladoBO {
             }
         }
 
-        if (!mercancias.isEmpty() && !existeUnidadCapaz(pesoTotal, volumenTotal)) {
-            problemas.add("Ningún tipo de unidad del catálogo soporta el peso/volumen de la carga.");
-        }
-
         EvaluacionTrasladoDTO eval = new EvaluacionTrasladoDTO();
         String folio = solicitud.getFolio();
         eval.setIdEvaluacion("EV-" + (folio != null && !folio.isBlank() ? folio : UUID.randomUUID().toString().substring(0, 6).toUpperCase()));
@@ -92,12 +83,5 @@ public class EvaluacionTrasladoBO implements IEvaluacionTrasladoBO {
         return eval;
     }
 
-    private boolean existeUnidadCapaz(double pesoTotal, double volumenTotal) {
-        for (TipoUnidadDTO t : almacen.obtenerTiposUnidad()) {
-            if (t.getCapacidadCarga() >= pesoTotal && t.getCapacidadVolumen() >= volumenTotal) {
-                return true;
-            }
-        }
-        return false;
-    }
+  
 }

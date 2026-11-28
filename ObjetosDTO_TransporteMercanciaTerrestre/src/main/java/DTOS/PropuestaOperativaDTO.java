@@ -18,7 +18,7 @@ public class PropuestaOperativaDTO {
     private String tiempoEstimado;
     private String estado;
     private TipoUnidadDTO tipoUnidadSugerida;
-    private String rutaSeleccionada;
+    private RutaDTO rutaSeleccionada;
     private boolean requiereSeguroCarga;
 
     public PropuestaOperativaDTO() {
@@ -80,17 +80,15 @@ public class PropuestaOperativaDTO {
     public void setTipoUnidadSugerida(TipoUnidadDTO tipoUnidadSugerida) {
         this.tipoUnidadSugerida = tipoUnidadSugerida;
     }
-    
-    
 
-    public String getRutaSeleccionada() {
+    public RutaDTO getRutaSeleccionada() {
         return rutaSeleccionada;
     }
 
-    public void setRutaSeleccionada(String rutaSeleccionada) {
+    public void setRutaSeleccionada(RutaDTO rutaSeleccionada) {
         this.rutaSeleccionada = rutaSeleccionada;
     }
-
+   
     public boolean isRequiereSeguroCarga() {
         return requiereSeguroCarga;
     }

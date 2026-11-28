@@ -6,6 +6,9 @@ package BOs;
 
 import Almacen.AlmacenTemporal;
 import DTOS.MercanciaDTO;
+import Entidades.Mercancia;
+import Mappers.MercanciaMapper;
+import java.util.UUID;
 
 /**
  *
@@ -13,10 +16,10 @@ import DTOS.MercanciaDTO;
  */
 public class MercanciaBO implements IMercanciaBO {
     
-     private final AlmacenTemporal almacen;
+     private final MercanciaMapper mapper;
 
     MercanciaBO() {
-        this.almacen = AlmacenTemporal.getInstancia();
+        this.mapper = new MercanciaMapper();
     }
 
     @Override
@@ -24,29 +27,30 @@ public class MercanciaBO implements IMercanciaBO {
         if (mercancia == null) {
             throw new IllegalArgumentException("La mercancía no puede ser nula");
         }
-        if (mercancia.getNombre() == null || mercancia.getNombre().isBlank()) {
+        Mercancia entidad = mapper.aEntidad(mercancia);
+        if (entidad.getNombre() == null || entidad.getNombre().isBlank()) {
             throw new IllegalArgumentException("El concepto de la mercancía es obligatorio");
         }
-        if (mercancia.getCantidad() <= 0) {
+        if (entidad.getCantidad() <= 0) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a cero");
         }
-        if (mercancia.getPeso() <= 0) {
+        if (entidad.getPeso() <= 0) {
             throw new IllegalArgumentException("El peso debe ser mayor a cero");
         }
-        if (mercancia.getLargo() <= 0 || mercancia.getAncho() <= 0 || mercancia.getAlto() <= 0) {
+        if (entidad.getLargo() <= 0 || entidad.getAncho() <= 0 || entidad.getAlto() <= 0) {
             throw new IllegalArgumentException("Las dimensiones deben ser mayores a cero");
         }
-
-        if (mercancia.getIdMercancia() == null || mercancia.getIdMercancia().isBlank()) {
-            mercancia.setIdMercancia(almacen.generarIdMercancia());
+        if (entidad.getIdMercancia() == null || entidad.getIdMercancia().isBlank()) {
+            entidad.setIdMercancia("MER-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase());
         }
-        if (mercancia.getCondicionesEsp() == null || mercancia.getCondicionesEsp().isBlank()) {
-            mercancia.setCondicionesEsp("Ninguna");
+        if (entidad.getCondicionesEsp() == null || entidad.getCondicionesEsp().isBlank()) {
+            entidad.setCondicionesEsp("Ninguna");
         }
-        if (mercancia.getInfoAdicional() == null || mercancia.getInfoAdicional().isBlank()) {
-            mercancia.setInfoAdicional("N/A");
+        if (entidad.getInfoAdicional() == null || entidad.getInfoAdicional().isBlank()) {
+            entidad.setInfoAdicional("N/A");
         }
-        return mercancia;
+        return mapper.aDTO(entidad);
     }
+
 
 }

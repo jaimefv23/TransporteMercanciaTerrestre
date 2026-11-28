@@ -12,6 +12,9 @@
         <module>InicioSesionSubsistema_TransporteMercanciaTerreste</module>
         <module>GestionarOrdenSubsistema_TransporteMercanciaTerrestre</module>
         <module>Negocio_TransporteMercanciaTerrestre</module>
+        <module>Dominio_TransporteMercanciaTerrestre</module>
+        <module>ObjetosDTOInfraestructura_TransporteMercanciaTerrestre</module>
+        <module>NotificacionSubsistema_TransporteMercanciaTerrestre</module>
     </modules>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

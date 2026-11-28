@@ -17,4 +17,5 @@ public interface ITipoUnidadBO {
 
     public abstract TipoUnidadDTO consultarPorNombre(String nombre);
 
+    public abstract List<TipoUnidadDTO> consultarCompatibles(double pesoTotal, double volumenTotal, String condiciones);
 }

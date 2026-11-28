@@ -6,6 +6,8 @@ package BOs;
 
 import Almacen.AlmacenTemporal;
 import DTOS.UsuarioDTO;
+import Entidades.Usuario;
+import Mappers.UsuarioMapper;
 
 /**
  *
@@ -13,10 +15,12 @@ import DTOS.UsuarioDTO;
  */
 public class UsuarioBO implements IUsuarioBO {
     
-     private final AlmacenTemporal almacen;
+    private final AlmacenTemporal almacen;
+    private final UsuarioMapper mapper;
 
     UsuarioBO() {
         this.almacen = AlmacenTemporal.getInstancia();
+        this.mapper = new UsuarioMapper();
     }
 
     @Override
@@ -24,6 +28,11 @@ public class UsuarioBO implements IUsuarioBO {
         if (nomUsuario == null || nomUsuario.isBlank()) {
             return null;
         }
-        return almacen.buscarUsuarioPorNombre(nomUsuario);
+        for (Usuario u : almacen.getUsuarios()) {
+            if (u.getNombre().equalsIgnoreCase(nomUsuario.trim())) {
+                return mapper.aDTO(u);
+            }
+        }
+        return null;
     }
 }
