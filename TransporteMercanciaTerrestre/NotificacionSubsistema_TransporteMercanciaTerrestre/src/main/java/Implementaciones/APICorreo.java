@@ -38,6 +38,9 @@ public class APICorreo {
                     .POST(HttpRequest.BodyPublishers.ofString(jsonCorreo))
                     .build();
             HttpResponse<String> respuesta = cliente.send(peticion, HttpResponse.BodyHandlers.ofString());
+            System.out.println("Código: " + respuesta.statusCode());
+            System.out.println("Message-Id: " + respuesta.headers().firstValue("X-Message-Id").orElse("ninguno"));
+            System.out.println("Respuesta: " + respuesta.body());
             return respuesta.statusCode() == 202;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

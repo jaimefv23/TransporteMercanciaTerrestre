@@ -15,8 +15,8 @@ public class SubsistemaNotificacion implements ISubsistemaNotificacion {
     
     private final GestorNotificacion gestorNotificacion;
 
-    public SubsistemaNotificacion(GestorNotificacion gestorNotificacion) {
-        this.gestorNotificacion = gestorNotificacion;
+   public SubsistemaNotificacion() {
+        this.gestorNotificacion = new GestorNotificacion();
     }
     
     @Override
