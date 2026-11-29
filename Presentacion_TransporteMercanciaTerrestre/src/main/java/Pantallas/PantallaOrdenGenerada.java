@@ -147,7 +147,7 @@ public class PantallaOrdenGenerada extends JFrame {
         String destStr = (dest != null && dest.getCiudad() != null) ? dest.getCiudad() : "Hermosillo";
 
         String tiempoEstimado = propuesta.getTiempoEstimado();
-        String rutaStr = "Ruta " + propuesta.getRutaSeleccionada();
+        String rutaStr = "Ruta " + propuesta.getRutaSeleccionada().getNombre();
         String unidadStr = propuesta.getTipoUnidadSugerida().getNombre();
 
         double pesoTotalKg = 0;

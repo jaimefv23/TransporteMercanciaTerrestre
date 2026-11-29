@@ -34,7 +34,14 @@ public class GestorPropuestaOperativa {
     }
 
     public TipoUnidadDTO consultarTipoUnidadPorNombre(String nombre) {
-        return tipoUnidadBO.consultarPorNombre(nombre);
+        if (nombre == null || nombre.isBlank()) {
+            return null;
+        }
+        return tipoUnidadBO.consultarPorNombre(normalizarNombre(nombre.trim()));
+    }
+
+    private String normalizarNombre(String nombre) {
+        return nombre.replaceAll("\\s+", " ");
     }
 
     public PropuestaOperativaDTO generarPropuesta(String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga) {

@@ -4,18 +4,15 @@
  */
 package implementaciones;
 
-import Almacen.AlmacenTemporal;
+
 import DTOS.ClienteDTO;
 import DTOS.CotizacionDTO;
-import DTOS.DecisionClienteDTO;
-import DTOS.DetalleCotizacionDTO;
+
 import DTOS.EvaluacionTrasladoDTO;
 import DTOS.MercanciaDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
-import DTOS.PuntoTrasladoDTO;
-import DTOS.RutaDTO;
-import DTOS.ServicioDTO;
+
 import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
 import interfaces.ISubsistemaGestionarOrden;
@@ -26,98 +23,92 @@ import java.util.List;
  * @author tolan
  */
 public class SubsistemaGestionarOrden implements ISubsistemaGestionarOrden {
-    
-    private GestorCliente clienteG;
-    private GestorSolicitud solicitudG;
-    private GestorEvaluacion evaluacionG;
-    private GestorPropuestaOperativa propuestaG;
-    private GestorCotizacion cotizacionG;
-    private GestorOrden ordenG;
+
+    private GestorCliente gestorCliente;
+    private GestorSolicitud gestorSolicitud;
+    private GestorEvaluacion gestorEvaluacion;
+    private GestorPropuestaOperativa gestorPropuesta;
+    private GestorCotizacion gestorCotizacion;
+    private GestorOrden gestorOrden;
 
     public SubsistemaGestionarOrden() {
-        this.clienteG = new GestorCliente();
-        this.solicitudG = new GestorSolicitud();
-        this.evaluacionG = new GestorEvaluacion();
-        this.propuestaG = new GestorPropuestaOperativa();
-        this.cotizacionG = new GestorCotizacion();
-        this.ordenG = new GestorOrden();
+        this.gestorCliente = new GestorCliente();
+        this.gestorSolicitud = new GestorSolicitud();
+        this.gestorEvaluacion = new GestorEvaluacion();
+        this.gestorPropuesta = new GestorPropuestaOperativa();
+        this.gestorCotizacion = new GestorCotizacion();
+        this.gestorOrden = new GestorOrden();
     }
 
     @Override
     public List<ClienteDTO> consultarClientes() {
-        return clienteG.consultarClientes();
+        return gestorCliente.consultarClientes();
     }
 
     @Override
     public List<ClienteDTO> buscarClientes(String texto) {
-        return clienteG.buscarClientes(texto);
+        return gestorCliente.buscarClientes(texto);
     }
 
     @Override
     public ClienteDTO registrarCliente(ClienteDTO cliente) {
-        return clienteG.registrarCliente(cliente);
+        return gestorCliente.registrarCliente(cliente);
     }
 
     @Override
     public boolean actualizarCliente(ClienteDTO cliente) {
-        return clienteG.actualizarCliente(cliente);
+        return gestorCliente.actualizarCliente(cliente);
     }
 
     @Override
     public List<SolicitudTransporteDTO> consultarSolicitudesPorCliente(String idCliente) {
-        return solicitudG.consultarSolicitudesPorCliente(idCliente);
+        return gestorSolicitud.consultarSolicitudesPorCliente(idCliente);
     }
 
     @Override
     public SolicitudTransporteDTO generarSolicitud(ClienteDTO cliente) {
-        return solicitudG.iniciarSolicitud(cliente);
+        return gestorSolicitud.iniciarSolicitud(cliente);
     }
 
     @Override
     public MercanciaDTO agregarMercancia(SolicitudTransporteDTO solicitud, MercanciaDTO mercancia) {
-        return solicitudG.agregarMercancia(solicitud, mercancia);
+        return gestorSolicitud.agregarMercancia(solicitud, mercancia);
     }
 
     @Override
     public SolicitudTransporteDTO guardarSolicitud(SolicitudTransporteDTO solicitud) {
-        return solicitudG.guardarSolicitud(solicitud);
+        return gestorSolicitud.guardarSolicitud(solicitud);
     }
 
     @Override
     public EvaluacionTrasladoDTO evaluarSolicitud(SolicitudTransporteDTO solicitud) {
-        return evaluacionG.evaluarSolicitud(solicitud);
+        return gestorEvaluacion.evaluarSolicitud(solicitud);
     }
 
     @Override
     public List<TipoUnidadDTO> consultarTiposUnidad() {
-        return propuestaG.consultarTiposUnidad();
+        return gestorPropuesta.consultarTiposUnidad();
     }
 
     @Override
     public TipoUnidadDTO consultarTipoUnidadPorNombre(String nombre) {
-        return propuestaG.consultarTipoUnidadPorNombre(nombre);
+        return gestorPropuesta.consultarTipoUnidadPorNombre(nombre);
     }
 
     @Override
     public PropuestaOperativaDTO generarPropuesta(String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga) {
-        return propuestaG.generarPropuesta(ruta, tipoUnidad, requiereSeguroCarga);
+        return gestorPropuesta.generarPropuesta(ruta, tipoUnidad, requiereSeguroCarga);
     }
 
     @Override
-    public CotizacionDTO generarCotizacion(SolicitudTransporteDTO solicitud, PropuestaOperativaDTO propuesta) {
-        return cotizacionG.generarCotizacion(solicitud, propuesta);
+    public CotizacionDTO generarCotizacion(SolicitudTransporteDTO solicitud) {
+        return gestorCotizacion.generarCotizacion(solicitud);
     }
 
     @Override
-    public DecisionClienteDTO registrarDecision(String tipoDecision, String observaciones) {
-        return ordenG.registrarDecision(tipoDecision, observaciones);
-    }
-
-    @Override
-    public OrdenTransporteDTO generarOrden(SolicitudTransporteDTO solicitud, PropuestaOperativaDTO propuesta, CotizacionDTO cotizacion) {
-        OrdenTransporteDTO orden = ordenG.generarOrden(solicitud, propuesta, cotizacion);
-        solicitud.setEstado("GENERADA (Lista p/ Flota)");
-        solicitudG.guardarSolicitud(solicitud);
+    public OrdenTransporteDTO registrarOrden(String tipoDecision, String observaciones, SolicitudTransporteDTO solicitud, CotizacionDTO cotizacion) {
+        OrdenTransporteDTO orden = gestorOrden.registrarOrden(tipoDecision, observaciones, solicitud, cotizacion);
+        gestorSolicitud.marcarSolicitudGenerada(solicitud);
         return orden;
     }
 }

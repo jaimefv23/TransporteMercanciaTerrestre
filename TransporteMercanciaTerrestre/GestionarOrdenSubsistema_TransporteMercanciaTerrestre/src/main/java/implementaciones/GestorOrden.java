@@ -4,13 +4,13 @@
  */
 package implementaciones;
 
+import BOs.FabricaBO;
 import BOs.IOrdenTransporteBO;
 import DTOS.CotizacionDTO;
 import DTOS.DecisionClienteDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
 import DTOS.SolicitudTransporteDTO;
-import BOs.FabricaBO;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -22,38 +22,64 @@ public class GestorOrden {
 
     private IOrdenTransporteBO ordenBO;
 
+    // condiciones de la orden en curso
+    private String condiciones;
+
     public GestorOrden() {
         this.ordenBO = FabricaBO.crearOrdenTransporteBO();
     }
 
-    public DecisionClienteDTO registrarDecision(String tipoDecision, String observaciones) {
+    public OrdenTransporteDTO registrarOrden(String tipoDecision, String observaciones, SolicitudTransporteDTO solicitud, CotizacionDTO cotizacion) {
+        if (tipoDecision == null || tipoDecision.isBlank()) {
+            throw new IllegalArgumentException("Tipo de decisión inválido");
+        }
+        DecisionClienteDTO decision = crearDecision(tipoDecision, observaciones);
+        if (decision.getFechaDecision() == null) {
+            asignarFecha(decision);
+        }
+        if (solicitud == null || cotizacion == null || solicitud.getPropuesta() == null) {
+            throw new IllegalArgumentException("Datos incompletos");
+        }
+        armarCondiciones(solicitud);
+        if (solicitud.getPropuesta().isRequiereSeguroCarga()) {
+            agregarSeguroCarga(condiciones);
+        }
+        OrdenTransporteDTO orden = crearOrden(solicitud, cotizacion, decision, solicitud.getFolio());
+        return ordenBO.guardar(orden);
+    }
+
+    private DecisionClienteDTO crearDecision(String tipoDecision, String observaciones) {
         DecisionClienteDTO decision = new DecisionClienteDTO();
-        decision.setTipoDecision(tipoDecision);
-        decision.setObservaciones(observaciones);
-        // la decisión ya no se guarda, solo se arma para usarla al crear la orden
         decision.setIdDecision("DEC-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase());
-        decision.setFechaDecision(LocalDate.now());
+        decision.setTipoDecision(tipoDecision.trim());
+        decision.setObservaciones(observaciones);
         return decision;
     }
 
-    public OrdenTransporteDTO generarOrden(SolicitudTransporteDTO solicitud, PropuestaOperativaDTO propuesta, CotizacionDTO cotizacion) {
-        if (solicitud == null || propuesta == null || cotizacion == null) {
-            throw new IllegalArgumentException("Faltan datos para generar la orden");
-        }
- 
-        String numero = solicitud.getFolio().replace("SOL-", "");
-        String condiciones = "Ruta " + propuesta.getRutaSeleccionada() + " | " + propuesta.getTipoUnidadSugerida().getNombre();
-        if (propuesta.isRequiereSeguroCarga()) {
-            condiciones = condiciones + " | Con seguro de carga";
-        }
- 
+    private void asignarFecha(DecisionClienteDTO decision) {
+        decision.setFechaDecision(LocalDate.now());
+    }
+
+    private void armarCondiciones(SolicitudTransporteDTO solicitud) {
+        PropuestaOperativaDTO propuesta = solicitud.getPropuesta();
+        String unidad = propuesta.getTipoUnidadSugerida() != null ? propuesta.getTipoUnidadSugerida().getNombre() : "Sin unidad";
+        condiciones = "Ruta " + propuesta.getRutaSeleccionada().getNombre() + " | " + unidad;
+    }
+
+    private void agregarSeguroCarga(String condicionesActuales) {
+        condiciones = condicionesActuales + " | Con seguro de carga";
+    }
+
+    private OrdenTransporteDTO crearOrden(SolicitudTransporteDTO solicitud, CotizacionDTO cotizacion, DecisionClienteDTO decision, String folioSolicitud) {
+        String numero = folioSolicitud.replace("SOL-", "");
         OrdenTransporteDTO orden = new OrdenTransporteDTO();
         orden.setIdOrdenTransporte("OT-" + numero);
-        orden.setFolio(ordenBO.generarFolio());
-        orden.setFechaEmision(LocalDate.now());
+        orden.setFolio("ORD-" + numero);
+        orden.setFechaEmision(decision.getFechaDecision());
         orden.setEstado("GENERADA (Lista p/ Flota)");
         orden.setImporteAutorizado(cotizacion.getTotal());
-        orden.setCondicionesAcordadas(condiciones);
-        return ordenBO.guardar(orden);
+        String obs = decision.getObservaciones();
+        orden.setCondicionesAcordadas(obs == null || obs.isBlank() ? condiciones : condiciones + " | " + obs.trim());
+        return orden;
     }
 }
