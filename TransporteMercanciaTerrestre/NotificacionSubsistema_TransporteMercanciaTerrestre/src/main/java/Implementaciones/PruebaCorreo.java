@@ -19,7 +19,7 @@ public class PruebaCorreo {
 
         ISubsistemaNotificacion notificacion = new SubsistemaNotificacion();
         boolean enviado = notificacion.enviarCorreo(new CorreoDTOInfraestructura(
-                "themaster3722@gmail.com", "Prueba TransporteMercancia", "Hola, este es un correo de prueba."));
+                "jaime.fierros262745@potros.itson.edu.mx", "Prueba 2 tupu", "Que show, nigeriano pepe"));
         System.out.println("¿Se envió? " + enviado);
     }
 }
