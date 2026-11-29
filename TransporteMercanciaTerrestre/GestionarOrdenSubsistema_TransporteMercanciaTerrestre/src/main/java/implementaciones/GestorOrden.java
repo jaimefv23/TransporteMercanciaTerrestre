@@ -6,12 +6,17 @@ package implementaciones;
 
 import BOs.FabricaBO;
 import BOs.IOrdenTransporteBO;
+import DTOS.ClienteDTO;
 import DTOS.CotizacionDTO;
 import DTOS.DecisionClienteDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
 import DTOS.SolicitudTransporteDTO;
+import DTOSInfraestructura.CorreoDTOInfraestructura;
+import Implementaciones.SubsistemaNotificacion;
+import Interfaces.ISubsistemaNotificacion;
 import java.time.LocalDate;
+import java.util.Locale;
 import java.util.UUID;
 
 /**
@@ -21,12 +26,14 @@ import java.util.UUID;
 public class GestorOrden {
 
     private IOrdenTransporteBO ordenBO;
+    private ISubsistemaNotificacion subsistemaNotificacion;
 
     // condiciones de la orden en curso
     private String condiciones;
 
     public GestorOrden() {
         this.ordenBO = FabricaBO.crearOrdenTransporteBO();
+        this.subsistemaNotificacion = new SubsistemaNotificacion();
     }
 
     public OrdenTransporteDTO registrarOrden(String tipoDecision, String observaciones, SolicitudTransporteDTO solicitud, CotizacionDTO cotizacion) {
@@ -45,7 +52,14 @@ public class GestorOrden {
             agregarSeguroCarga(condiciones);
         }
         OrdenTransporteDTO orden = crearOrden(solicitud, cotizacion, decision, solicitud.getFolio());
-        return ordenBO.guardar(orden);
+        orden = ordenBO.guardar(orden);
+
+        ClienteDTO cliente = solicitud.getCliente();
+        if (cliente != null && cliente.getCorreo() != null && !cliente.getCorreo().isBlank()) {
+            CorreoDTOInfraestructura correo = armarCorreo(orden, cliente);
+            subsistemaNotificacion.enviarCorreo(correo);
+        }
+        return orden;
     }
 
     private DecisionClienteDTO crearDecision(String tipoDecision, String observaciones) {
@@ -81,5 +95,17 @@ public class GestorOrden {
         String obs = decision.getObservaciones();
         orden.setCondicionesAcordadas(obs == null || obs.isBlank() ? condiciones : condiciones + " | " + obs.trim());
         return orden;
+    }
+    
+     private CorreoDTOInfraestructura armarCorreo(OrdenTransporteDTO orden, ClienteDTO cliente) {
+        String asunto = "Orden de transporte " + orden.getFolio();
+        String mensaje = "Hola " + cliente.getNombre() + ",\n\n"
+                + "Tu orden de transporte quedó registrada.\n\n"
+                + "Folio: " + orden.getFolio() + "\n"
+                + "Fecha de emisión: " + orden.getFechaEmision() + "\n"
+                + "Condiciones: " + orden.getCondicionesAcordadas() + "\n"
+                + String.format(Locale.US, "Importe autorizado: $%,.2f MXN%n", orden.getImporteAutorizado())
+                + "\nTransporte Terrestre de Mercancías";
+        return new CorreoDTOInfraestructura(cliente.getCorreo(), asunto, mensaje);
     }
 }

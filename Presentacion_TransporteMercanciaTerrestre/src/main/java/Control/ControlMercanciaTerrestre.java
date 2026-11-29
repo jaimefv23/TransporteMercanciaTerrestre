@@ -6,11 +6,11 @@ import DTOS.*;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
-
 import interfaces.ISubsistemaGestionarOrden;
 import interfaces.ISubsistemaInicioSesion;
 import implementaciones.SubsistemaGestionarOrden;
 import implementaciones.SubsistemaInicioSesion;
+import java.util.List;
 
 /**
  *
@@ -384,12 +384,22 @@ public class ControlMercanciaTerrestre {
             coordinador.mostrarAdvertencia("La solicitud no es viable: " + evaluacionActual.getObservaciones());
             return;
         }
-        coordinador.mostrarEstimacionRuta(solicitudActual, rutaSeleccionada);
+        irAEstimacionRuta();
     }
 
     // ruta, unidad y cotizacion
     public void irAEstimacionRuta() {
-        coordinador.mostrarEstimacionRuta(solicitudActual, rutaSeleccionada);
+        List<RutaDTO> rutas;
+        try {
+            rutas = gestionarOrden.obtenerRutas(solicitudActual);
+        } catch (RuntimeException e) {
+            coordinador.mostrarError("No se pudieron calcular las rutas: " + e.getMessage());
+            return;
+        }
+        if (rutas.size() < 2) {
+            rutaSeleccionada = "A";
+        }
+        coordinador.mostrarEstimacionRuta(solicitudActual, rutas, rutaSeleccionada);
     }
 
     public void seleccionarRuta(String ruta) {
@@ -422,14 +432,23 @@ public class ControlMercanciaTerrestre {
         }
         this.unidadSeleccionada = tipo;
         this.requiereSeguroCarga = seguro;
-        solicitarPropuestaYCotizacion();
+        
+        if (!solicitarPropuestaYCotizacion()) {
+            return;
+        }
         coordinador.mostrarCotizacion(solicitudActual, propuestaActual, cotizacionActual);
     }
 
-    private void solicitarPropuestaYCotizacion() {
-        propuestaActual = gestionarOrden.generarPropuesta(rutaSeleccionada, unidadSeleccionada, requiereSeguroCarga);
-        solicitudActual.setPropuesta(propuestaActual);
-        cotizacionActual = gestionarOrden.generarCotizacion(solicitudActual);
+    private boolean solicitarPropuestaYCotizacion() {
+        try {
+            solicitudActual = gestionarOrden.generarPropuesta(solicitudActual, rutaSeleccionada, unidadSeleccionada, requiereSeguroCarga);
+            propuestaActual = solicitudActual.getPropuesta();
+            cotizacionActual = gestionarOrden.generarCotizacion(solicitudActual);
+            return true;
+        } catch (RuntimeException e) {
+            coordinador.mostrarError(e.getMessage());
+            return false;
+        }
     }
 
     public void irACotizacion() {
@@ -446,8 +465,9 @@ public class ControlMercanciaTerrestre {
 
     public void cambiarSeguroCarga(boolean seguro) {
         this.requiereSeguroCarga = seguro;
-        solicitarPropuestaYCotizacion();
-        coordinador.actualizarCotizacion(cotizacionActual);
+        if (solicitarPropuestaYCotizacion()) {
+            coordinador.actualizarCotizacion(cotizacionActual);
+        }
     }
 
     // decision
@@ -481,7 +501,7 @@ public class ControlMercanciaTerrestre {
         if (cambioMercancia) {
             coordinador.mostrarEvaluacionSolicitud(solicitudActual);
         } else {
-            coordinador.mostrarEstimacionRuta(solicitudActual, rutaSeleccionada);
+            irAEstimacionRuta();
         }
     }
 

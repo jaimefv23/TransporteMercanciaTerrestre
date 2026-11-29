@@ -82,7 +82,7 @@ public class GestorRutas {
      * features[0].geometry.coordinates como [longitud, latitud].
      */
     private double[] obtenerCoordenadas(String ciudad) {
-        String lugar = ciudad.trim().replaceFirst("(?i)^cd\\.?\\s+", "Ciudad ") + ", México";
+        String lugar = ciudad.trim().replaceFirst("(?i)^cd\\.?\\s+", "Ciudad ") + ", Sonora, México";
         String jsonLugar = apiRutas.geocodificar(lugar);
         if (jsonLugar == null) {
             return null;

@@ -6,6 +6,7 @@ import DTOS.CotizacionDTO;
 import DTOS.MercanciaDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
+import DTOS.RutaDTO;
 import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
 import DTOS.UsuarioDTO;
@@ -161,10 +162,10 @@ public class CoordinadorAplicacion {
         mostrar(new PantallaEditarSolicitudMercancia(controlParaVistas, mercancia));
     }
 
-    public void mostrarEstimacionRuta(SolicitudTransporteDTO solicitud, String rutaSeleccionada) {
-        mostrar(new PantallaEstimacionRuta(controlParaVistas, solicitud, rutaSeleccionada));
+   public void mostrarEstimacionRuta(SolicitudTransporteDTO solicitud, List<RutaDTO> rutas, String rutaSeleccionada) {
+        mostrar(new PantallaEstimacionRuta(controlParaVistas, solicitud, rutas, rutaSeleccionada));
     }
-
+   
     public void mostrarSeleccionUnidad(SolicitudTransporteDTO solicitud, List<TipoUnidadDTO> unidades,TipoUnidadDTO unidadSeleccionada, boolean requiereSeguro) {
         mostrar(new PantallaSeleccionUnidad(controlParaVistas, solicitud, unidades, unidadSeleccionada, requiereSeguro));
     }

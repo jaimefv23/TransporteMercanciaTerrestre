@@ -2,6 +2,7 @@ Pantallas\PantallaEvaluacionSolicitud$3.class
 Pantallas\PantallaRegistroSolicitudFechas$1.class
 Pantallas\PantallaRegistrarCliente$3.class
 Pantallas\PantallaSolicitarModificacion$2.class
+Simuladores\CiudadesSonora.class
 Pantallas\PantallaDetalleCliente$7.class
 Pantallas\PantallaInicioSesion$2.class
 Pantallas\PantallaRegistroSolicitudMercancia.class
@@ -22,6 +23,7 @@ Simuladores\SimuladorPropuesta.class
 Pantallas\PantallaMenuClientes$1.class
 Pantallas\PantallaSeleccionUnidad$5.class
 Pantallas\PantallaSeleccionUnidad$8.class
+Pantallas\PantallaRegistroSolicitudFechas$9.class
 Pantallas\PantallaRegistroSolicitudFechas.class
 Pantallas\PantallaRegistroSolicitudMercancia$10.class
 Pantallas\PantallaRegistroSolicitudMercancia$6.class
@@ -108,7 +110,6 @@ Pantallas\PantallaRevisarCotizacion$1.class
 Pantallas\PantallaRegistroSolicitudMercancia$3.class
 Pantallas\PantallaRegistroSolicitudFechas$6.class
 Pantallas\PantallaSeleccionUnidad.class
-Pantallas\PantallaEstimacionRuta$7.class
 Pantallas\PantallaSeleccionUnidad$2.class
 Pantallas\PantallaRegistrarCliente$1.class
 Pantallas\PantallaDecisionCliente.class

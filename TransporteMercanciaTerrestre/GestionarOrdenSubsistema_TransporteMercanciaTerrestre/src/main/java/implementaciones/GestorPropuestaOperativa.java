@@ -4,7 +4,6 @@
  */
 package implementaciones;
 
-import Almacen.AlmacenTemporal;
 import BOs.IPropuestaOperativaBO;
 import BOs.ITipoUnidadBO;
 import DTOS.PropuestaOperativaDTO;
@@ -12,8 +11,14 @@ import DTOS.RutaDTO;
 import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
 import BOs.FabricaBO;
+import DTOS.PuntoTrasladoDTO;
+import DTOSInfraestructura.RutaDTOInfraestructura;
+import Interfaces.ISubsistemaRutas;
+import Implementaciones.SubsistemaRutas;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  *
@@ -21,12 +26,16 @@ import java.util.List;
  */
 public class GestorPropuestaOperativa {
     
-    private ITipoUnidadBO tipoUnidadBO;
-    private IPropuestaOperativaBO propuestaBO;
+    public static final String ESTADO_PROPUESTA = "PROPUESTA";
+
+    private final ITipoUnidadBO tipoUnidadBO;
+    private final IPropuestaOperativaBO propuestaBO;
+    private final ISubsistemaRutas subsistemaRutas;
 
     public GestorPropuestaOperativa() {
         this.tipoUnidadBO = FabricaBO.crearTipoUnidadBO();
         this.propuestaBO = FabricaBO.crearPropuestaOperativaBO();
+        this.subsistemaRutas = new SubsistemaRutas();
     }
 
     public List<TipoUnidadDTO> consultarTiposUnidad() {
@@ -40,11 +49,70 @@ public class GestorPropuestaOperativa {
         return tipoUnidadBO.consultarPorNombre(normalizarNombre(nombre.trim()));
     }
 
-    private String normalizarNombre(String nombre) {
-        return nombre.replaceAll("\\s+", " ");
+    public List<RutaDTO> obtenerRutas(SolicitudTransporteDTO solicitud) {
+        RutaDTOInfraestructura rutaInfra = crearRutaInfraestructura(
+                ciudad(solicitud.getOrigen()), ciudad(solicitud.getDestino()), null);
+        List<RutaDTOInfraestructura> rutasInfra = subsistemaRutas.consultarRutas(rutaInfra);
+        List<RutaDTO> rutas = new ArrayList<>();
+        for (RutaDTOInfraestructura r : rutasInfra) {
+            rutas.add(convertirARutaDTO(r));
+        }
+        return rutas;
     }
 
-    public PropuestaOperativaDTO generarPropuesta(String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga) {
-        return propuestaBO.generar(ruta, tipoUnidad, requiereSeguroCarga);
+    public SolicitudTransporteDTO generarPropuesta(SolicitudTransporteDTO solicitud, String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga) {
+        if (solicitud == null || tipoUnidad == null) {
+            throw new IllegalArgumentException("Datos inválidos");
+        }
+        RutaDTOInfraestructura rutaInfra = crearRutaInfraestructura(
+                ciudad(solicitud.getOrigen()), ciudad(solicitud.getDestino()), ruta);
+        rutaInfra = subsistemaRutas.obtenerRuta(rutaInfra);
+        if (rutaInfra == null) {
+            throw new IllegalStateException("Ruta no reconocida: " + ruta);
+        }
+        RutaDTO rutaDTO = convertirARutaDTO(rutaInfra);
+        asignarRuta(solicitud, rutaDTO);
+        asignarTipoUnidad(solicitud, tipoUnidad);
+        if (requiereSeguroCarga) {
+            asignarSeguroCarga(solicitud);
+        }
+        return solicitud;
+    }
+
+    private RutaDTOInfraestructura crearRutaInfraestructura(String origen, String destino, String nombre) {
+        return new RutaDTOInfraestructura(origen, destino, nombre, 0, null);
+    }
+
+    private RutaDTO convertirARutaDTO(RutaDTOInfraestructura rutaInfra) {
+        return new RutaDTO(rutaInfra.getNombre(), rutaInfra.getOrigen(), rutaInfra.getDestino(),
+                rutaInfra.getDistanciaKm(), rutaInfra.getTiempoEstimado());
+    }
+
+    // cada vez que se genera, se arma una propuesta nueva (así el seguro se puede quitar)
+    private void asignarRuta(SolicitudTransporteDTO solicitud, RutaDTO ruta) {
+        PropuestaOperativaDTO propuesta = new PropuestaOperativaDTO();
+        propuesta.setIdPropuesta("PROP-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase());
+        propuesta.setFecha(LocalDate.now());
+        propuesta.setEstado(ESTADO_PROPUESTA);
+        propuesta.setRutaSeleccionada(ruta);
+        propuesta.setDistanciaEstimada(ruta.getDistanciaKm());
+        propuesta.setTiempoEstimado(ruta.getTiempoEstimado());
+        solicitud.setPropuesta(propuesta);
+    }
+
+    private void asignarTipoUnidad(SolicitudTransporteDTO solicitud, TipoUnidadDTO tipoUnidad) {
+        solicitud.getPropuesta().setTipoUnidadSugerida(tipoUnidad);
+    }
+
+    private void asignarSeguroCarga(SolicitudTransporteDTO solicitud) {
+        solicitud.getPropuesta().setRequiereSeguroCarga(true);
+    }
+
+    private String ciudad(PuntoTrasladoDTO punto) {
+        return punto == null ? null : punto.getCiudad();
+    }
+
+    private String normalizarNombre(String nombre) {
+        return nombre.replaceAll("\\s+", " ");
     }
 }

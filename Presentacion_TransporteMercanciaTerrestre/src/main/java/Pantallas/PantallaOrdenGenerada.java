@@ -136,7 +136,7 @@ public class PantallaOrdenGenerada extends JFrame {
         cardResumen.add(sepCard);
 
         // DATOS DINÁMICOS
-        String folioStr = (solicitud != null && solicitud.getFolio() != null) ? solicitud.getFolio() : "SOL-205";
+                String folioStr = (orden != null && orden.getFolio() != null) ? orden.getFolio() : "ORD-205";
         ClienteDTO cliente = (solicitud != null) ? solicitud.getCliente() : null;
         String nombreCliente = (cliente != null) ? cliente.getNombre() : "Alejandro Efraín Ibarra Armenta";
         String fechaHoy = orden.getFechaEmision().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
@@ -172,7 +172,7 @@ public class PantallaOrdenGenerada extends JFrame {
 
         // Columna Izquierda
         int yL = 55;
-        addCardField(cardResumen, "Folio de Cotización:", "#" + folioStr, 20, yL); yL += 45;
+        addCardField(cardResumen, "Folio de Orden:", "#" + folioStr, 20, yL); yL += 45;
         addCardField(cardResumen, "Cliente:", nombreCliente, 20, yL); yL += 45;
         addCardField(cardResumen, "Origen:", origStr, 20, yL); yL += 45;
         addCardField(cardResumen, "Mercancía:", totalCantidad + " " + descMercancia, 20, yL); yL += 45;

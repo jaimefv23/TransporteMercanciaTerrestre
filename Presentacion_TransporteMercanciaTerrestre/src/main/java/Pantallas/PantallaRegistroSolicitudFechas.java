@@ -8,6 +8,7 @@ import Control.ControlMercanciaTerrestre;
 import DTOS.ClienteDTO;
 import DTOS.PuntoTrasladoDTO;
 import DTOS.SolicitudTransporteDTO;
+import Simuladores.CiudadesSonora;
 import com.toedter.calendar.JDateChooser;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -31,11 +32,13 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
     private SolicitudTransporteDTO solicitud;
 
     // Campos Origen
-    private JTextField txtCalleOrigen, txtNumOrigen, txtColoniaOrigen, txtCpOrigen, txtCiudadOrigen, txtEstadoOrigen;
+    private JTextField txtCalleOrigen, txtNumOrigen, txtColoniaOrigen, txtCpOrigen, txtEstadoOrigen;
+    private JComboBox<String> cmbCiudadOrigen;
     private JTextField txtRefOrigen, txtContactoOrigen, txtTelOrigen, txtHorarioOrigen;
 
     // Campos Destino
-    private JTextField txtCalleDestino, txtNumDestino, txtColoniaDestino, txtCpDestino, txtCiudadDestino, txtEstadoDestino;
+    private JTextField txtCalleDestino, txtNumDestino, txtColoniaDestino, txtCpDestino, txtEstadoDestino;
+    private JComboBox<String> cmbCiudadDestino;
     private JTextField txtRefDestino, txtContactoDestino, txtTelDestino, txtHorarioDestino;
 
     // Fechas y Observaciones
@@ -54,6 +57,9 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
     private static final Color COLOR_ROJO = new Color(230, 20, 20);
     private static final Color COLOR_CAMPO = new Color(225, 225, 225);
     private static final Color COLOR_TEXTO_GUIA = new Color(130, 130, 130);
+    private static final Color COLOR_CAMPO_BLOQUEADO = new Color(170, 170, 170);
+    private static final Color COLOR_TEXTO_BLOQUEADO = new Color(85, 85, 85);
+    private static final String OPCION_CIUDAD = "Selecciona la ciudad";
 
     public PantallaRegistroSolicitudFechas(ControlMercanciaTerrestre control, ClienteDTO clienteDTO, SolicitudTransporteDTO solicitud) {
         this.control = control;
@@ -159,11 +165,11 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
         txtCpOrigen.setBounds(40, 114, 350, 28);
         panelOrigen.add(txtCpOrigen);
 
-        txtCiudadOrigen = createPlaceholderTextField("Ciudad");
-        txtCiudadOrigen.setBounds(40, 148, 350, 28);
-        panelOrigen.add(txtCiudadOrigen);
-
-        txtEstadoOrigen = createPlaceholderTextField("Estado");
+        cmbCiudadOrigen = createComboCiudades();
+        cmbCiudadOrigen.setBounds(40, 148, 350, 28);
+        panelOrigen.add(cmbCiudadOrigen);
+        
+        txtEstadoOrigen = createCampoBloqueado(CiudadesSonora.ESTADO);
         txtEstadoOrigen.setBounds(40, 182, 350, 28);
         panelOrigen.add(txtEstadoOrigen);
 
@@ -214,11 +220,11 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
         txtCpDestino.setBounds(40, 114, 350, 28);
         panelDestino.add(txtCpDestino);
 
-        txtCiudadDestino = createPlaceholderTextField("Ciudad");
-        txtCiudadDestino.setBounds(40, 148, 350, 28);
-        panelDestino.add(txtCiudadDestino);
+        cmbCiudadDestino = createComboCiudades();
+        cmbCiudadDestino.setBounds(40, 148, 350, 28);
+        panelDestino.add(cmbCiudadDestino);
 
-        txtEstadoDestino = createPlaceholderTextField("Estado");
+        txtEstadoDestino = createCampoBloqueado(CiudadesSonora.ESTADO);
         txtEstadoDestino.setBounds(40, 182, 350, 28);
         panelDestino.add(txtEstadoDestino);
 
@@ -416,6 +422,48 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
 
         return field;
     }
+    
+    private JComboBox<String> createComboCiudades() {
+        JComboBox<String> combo = new JComboBox<>();
+        combo.addItem(OPCION_CIUDAD);
+        for (String ciudad : CiudadesSonora.nombres()) {
+            combo.addItem(ciudad);
+        }
+        combo.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        combo.setBackground(COLOR_CAMPO);
+        combo.setForeground(Color.BLACK);
+        combo.setMaximumRowCount(12);
+        return combo;
+    }
+
+    // Campo fijo en gris que no se puede modificar (el Estado siempre es Sonora)
+    private JTextField createCampoBloqueado(String texto) {
+        JTextField field = new JTextField(texto) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(COLOR_CAMPO_BLOQUEADO);
+                g2.fill(new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), 14, 14));
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
+        field.setOpaque(false);
+        field.setBorder(new EmptyBorder(0, 10, 0, 10));
+        field.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        field.setEditable(false);
+        field.setFocusable(false);
+        field.setEnabled(false);
+        field.setDisabledTextColor(COLOR_TEXTO_BLOQUEADO);
+        return field;
+    }
+
+    // Regresa la ciudad elegida o "" si se quedó en "Selecciona la ciudad"
+    private String ciudadSeleccionada(JComboBox<String> combo) {
+        Object ciudad = combo.getSelectedItem();
+        return ciudad == null || OPCION_CIUDAD.equals(ciudad) ? "" : ciudad.toString();
+    }
 
     private JPanel createBorderedPanel() {
         JPanel panel = new JPanel() {
@@ -447,8 +495,7 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
             txtNumOrigen.setText(o.getNumero());
             txtColoniaOrigen.setText(o.getColonia());
             txtCpOrigen.setText(o.getCodigoPostal());
-            txtCiudadOrigen.setText(o.getCiudad());
-            txtEstadoOrigen.setText(o.getEstado());
+            cmbCiudadOrigen.setSelectedItem(o.getCiudad());            
             txtRefOrigen.setText(o.getInfoAdicional());
             txtContactoOrigen.setText(o.getNomContacto());
             txtTelOrigen.setText(o.getTelContacto());
@@ -460,8 +507,7 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
             txtNumDestino.setText(d.getNumero());
             txtColoniaDestino.setText(d.getColonia());
             txtCpDestino.setText(d.getCodigoPostal());
-            txtCiudadDestino.setText(d.getCiudad());
-            txtEstadoDestino.setText(d.getEstado());
+            cmbCiudadDestino.setSelectedItem(d.getCiudad());
             txtRefDestino.setText(d.getInfoAdicional());
             txtContactoDestino.setText(d.getNomContacto());
             txtTelDestino.setText(d.getTelContacto());
@@ -492,8 +538,8 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
         origen.setNumero(txtNumOrigen.getText().trim());
         origen.setColonia(txtColoniaOrigen.getText().trim());
         origen.setCodigoPostal(txtCpOrigen.getText().trim());
-        origen.setCiudad(txtCiudadOrigen.getText().trim());
-        origen.setEstado(txtEstadoOrigen.getText().trim());
+         origen.setCiudad(ciudadSeleccionada(cmbCiudadOrigen));
+        origen.setEstado(CiudadesSonora.ESTADO);
         origen.setInfoAdicional(txtRefOrigen.getText().trim());
         origen.setNomContacto(txtContactoOrigen.getText().trim());
         origen.setTelContacto(txtTelOrigen.getText().trim());
@@ -504,8 +550,8 @@ public class PantallaRegistroSolicitudFechas extends JFrame {
         destino.setNumero(txtNumDestino.getText().trim());
         destino.setColonia(txtColoniaDestino.getText().trim());
         destino.setCodigoPostal(txtCpDestino.getText().trim());
-        destino.setCiudad(txtCiudadDestino.getText().trim());
-        destino.setEstado(txtEstadoDestino.getText().trim());
+        destino.setCiudad(ciudadSeleccionada(cmbCiudadDestino));
+        destino.setEstado(CiudadesSonora.ESTADO);
         destino.setInfoAdicional(txtRefDestino.getText().trim());
         destino.setNomContacto(txtContactoDestino.getText().trim());
         destino.setTelContacto(txtTelDestino.getText().trim());

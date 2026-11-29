@@ -12,6 +12,7 @@ import DTOS.EvaluacionTrasladoDTO;
 import DTOS.MercanciaDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
+import DTOS.RutaDTO;
 
 import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
@@ -96,8 +97,8 @@ public class SubsistemaGestionarOrden implements ISubsistemaGestionarOrden {
     }
 
     @Override
-    public PropuestaOperativaDTO generarPropuesta(String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga) {
-        return gestorPropuesta.generarPropuesta(ruta, tipoUnidad, requiereSeguroCarga);
+    public SolicitudTransporteDTO generarPropuesta(SolicitudTransporteDTO solicitud, String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga) {
+        return gestorPropuesta.generarPropuesta(solicitud, ruta, tipoUnidad, requiereSeguroCarga);
     }
 
     @Override
@@ -110,5 +111,11 @@ public class SubsistemaGestionarOrden implements ISubsistemaGestionarOrden {
         OrdenTransporteDTO orden = gestorOrden.registrarOrden(tipoDecision, observaciones, solicitud, cotizacion);
         gestorSolicitud.marcarSolicitudGenerada(solicitud);
         return orden;
+    }
+
+   
+    @Override
+    public List<RutaDTO> obtenerRutas(SolicitudTransporteDTO solicitud) {
+        return gestorPropuesta.obtenerRutas(solicitud);
     }
 }

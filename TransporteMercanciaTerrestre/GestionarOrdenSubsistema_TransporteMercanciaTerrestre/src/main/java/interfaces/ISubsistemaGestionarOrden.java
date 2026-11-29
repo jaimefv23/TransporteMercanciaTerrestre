@@ -9,7 +9,6 @@ import DTOS.CotizacionDTO;
 import DTOS.EvaluacionTrasladoDTO;
 import DTOS.MercanciaDTO;
 import DTOS.OrdenTransporteDTO;
-import DTOS.PropuestaOperativaDTO;
 import DTOS.RutaDTO;
 import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
@@ -39,7 +38,7 @@ public interface ISubsistemaGestionarOrden {
     // Propuesta operativa
     public abstract List<TipoUnidadDTO> consultarTiposUnidad();
     public abstract TipoUnidadDTO consultarTipoUnidadPorNombre(String nombre);
-    public abstract PropuestaOperativaDTO generarPropuesta(String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga);
+    public abstract SolicitudTransporteDTO generarPropuesta(SolicitudTransporteDTO solicitud, String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga);
 
     // Cotización
     public abstract CotizacionDTO generarCotizacion(SolicitudTransporteDTO solicitud);
@@ -47,4 +46,7 @@ public interface ISubsistemaGestionarOrden {
     // Oeden
     public abstract OrdenTransporteDTO registrarOrden(String tipoDecision, String observaciones, SolicitudTransporteDTO solicitud, CotizacionDTO cotizacion);
    
+    // Rutas
+    public abstract List<RutaDTO> obtenerRutas(SolicitudTransporteDTO solicitud);
+
 }

@@ -247,7 +247,7 @@ public class PantallaDetalleCliente extends JFrame {
                     ? sol.getOrigen().getCiudad() + " - " + sol.getDestino().getCiudad() : "-";
             String mercancia = sol.getMercancias().isEmpty() ? "-" : sol.getMercancias().get(0).getNombre();
             Object[] tablita = {
-                sol.getFolio(),
+                folioAMostrar(sol),
                 fecha,
                 trayecto,
                 sol.getEstado(),
@@ -255,6 +255,14 @@ public class PantallaDetalleCliente extends JFrame {
             };
             modeloTabla.addRow(tablita);
         }
+    }
+    
+    private String folioAMostrar(SolicitudTransporteDTO sol) {
+        String folio = sol.getFolio();
+        if (folio != null && sol.getEstado() != null && sol.getEstado().startsWith("GENERADA")) {
+            return folio.replace("SOL-", "ORD-");
+        }
+        return folio;
     }
 
     private void btnRegresarActionPerformed(ActionEvent evt) {
