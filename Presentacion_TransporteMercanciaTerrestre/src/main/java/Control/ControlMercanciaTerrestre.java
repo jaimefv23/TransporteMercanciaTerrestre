@@ -34,6 +34,9 @@ public class ControlMercanciaTerrestre {
     private PropuestaOperativaDTO propuestaActual;
     private CotizacionDTO cotizacionActual;
     private OrdenTransporteDTO ordenActual;
+    
+    private String tipoDecision;
+    private String observacionesDecision;
 
     public ControlMercanciaTerrestre(CoordinadorAplicacion coordinador) {
         this.coordinador = coordinador;
@@ -96,7 +99,12 @@ public class ControlMercanciaTerrestre {
             return;
         }
         ClienteDTO nuevo = new ClienteDTO(null, nombre.trim(), correo.trim(), rfc.trim().toUpperCase(), telefono.trim());
-        gestionarOrden.registrarCliente(nuevo);
+        try {
+            gestionarOrden.registrarCliente(nuevo);
+        } catch (RuntimeException e) {
+            coordinador.mostrarError(e.getMessage());
+            return;
+        }
         irAMenuClientes();
         coordinador.mostrarConfirmacion("Cliente registrado correctamente.");
     }
@@ -110,7 +118,12 @@ public class ControlMercanciaTerrestre {
         cliente.setNombre(nombre.trim());
         cliente.setCorreo(correo.trim());
         cliente.setTelefono(telefono.trim());
-        gestionarOrden.actualizarCliente(cliente);
+        try {
+            gestionarOrden.actualizarCliente(cliente);
+        } catch (RuntimeException e) {
+            coordinador.mostrarError(e.getMessage());
+            return;
+        }
         irAMenuClientes();
         coordinador.mostrarConfirmacion("Cliente actualizado correctamente.");
     }
@@ -299,7 +312,12 @@ public class ControlMercanciaTerrestre {
         m.setCondicionesEsp(condiciones == null ? null : condiciones.trim());
         m.setInfoAdicional(observaciones == null ? null : observaciones.trim());
 
-        return gestionarOrden.agregarMercancia(solicitudActual, m);
+        try {
+            return gestionarOrden.agregarMercancia(solicitudActual, m);
+        } catch (RuntimeException e) {
+            coordinador.mostrarError(e.getMessage());
+            return null;
+        }
     }
 
     private boolean esDecimalPositivo(String texto) {
@@ -362,6 +380,10 @@ public class ControlMercanciaTerrestre {
             return;
         }
         this.evaluacionActual = gestionarOrden.evaluarSolicitud(solicitudActual);
+        if ("NO_VIABLE".equals(evaluacionActual.getEstado())) {
+            coordinador.mostrarAdvertencia("La solicitud no es viable: " + evaluacionActual.getObservaciones());
+            return;
+        }
         coordinador.mostrarEstimacionRuta(solicitudActual, rutaSeleccionada);
     }
 
@@ -406,7 +428,8 @@ public class ControlMercanciaTerrestre {
 
     private void solicitarPropuestaYCotizacion() {
         propuestaActual = gestionarOrden.generarPropuesta(rutaSeleccionada, unidadSeleccionada, requiereSeguroCarga);
-        cotizacionActual = gestionarOrden.generarCotizacion(solicitudActual, propuestaActual);
+        solicitudActual.setPropuesta(propuestaActual);
+        cotizacionActual = gestionarOrden.generarCotizacion(solicitudActual);
     }
 
     public void irACotizacion() {
@@ -463,7 +486,8 @@ public class ControlMercanciaTerrestre {
     }
 
     private void registrarDecision(String tipo, String observaciones) {
-        gestionarOrden.registrarDecision(tipo, observaciones);
+        this.tipoDecision = tipo;
+        this.observacionesDecision = observaciones;
     }
 
     // orden
@@ -478,7 +502,12 @@ public class ControlMercanciaTerrestre {
             return;
         }
 
-        this.ordenActual = gestionarOrden.generarOrden(solicitudActual, propuestaActual, cotizacionActual);     
+        try {
+            this.ordenActual = gestionarOrden.registrarOrden(tipoDecision, observacionesDecision, solicitudActual, cotizacionActual);
+        } catch (RuntimeException e) {
+            coordinador.mostrarError(e.getMessage());
+            return;
+        }
 
         coordinador.mostrarOrdenGenerada(solicitudActual, propuestaActual, cotizacionActual, ordenActual);
     }
@@ -513,6 +542,8 @@ public class ControlMercanciaTerrestre {
         this.propuestaActual = null;
         this.cotizacionActual = null;
         this.ordenActual = null;
+        this.tipoDecision = null;
+        this.observacionesDecision = null;
     }
 
     public ValidadorPresentacion getValidador() {

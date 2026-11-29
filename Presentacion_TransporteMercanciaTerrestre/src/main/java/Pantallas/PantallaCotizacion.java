@@ -100,9 +100,8 @@ public class PantallaCotizacion extends JFrame {
 
         String folioStr = (solicitud != null && solicitud.getFolio() != null) ? solicitud.getFolio() : "SOL-205";
         String unidadStr = (propuesta != null && propuesta.getTipoUnidadSugerida() != null) 
-        ? propuesta.getTipoUnidadSugerida().getNombre() 
-        : "Unidad Estándar";
-        String rutaStr = "Ruta " + propuesta.getRutaSeleccionada();
+        ? propuesta.getTipoUnidadSugerida().getNombre() : "Unidad Estándar";
+        String rutaStr = "Ruta " + propuesta.getRutaSeleccionada().getNombre();
 
         JLabel lblFolio = new JLabel("Folio Solicitud: " + folioStr + " | Unidad: " + unidadStr + " | " + rutaStr);
         lblFolio.setFont(new Font("SansSerif", Font.BOLD, 13));

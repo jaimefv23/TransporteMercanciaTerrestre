@@ -6,15 +6,11 @@ package interfaces;
 
 import DTOS.ClienteDTO;
 import DTOS.CotizacionDTO;
-import DTOS.DecisionClienteDTO;
-import DTOS.DetalleCotizacionDTO;
 import DTOS.EvaluacionTrasladoDTO;
 import DTOS.MercanciaDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
-import DTOS.PuntoTrasladoDTO;
 import DTOS.RutaDTO;
-import DTOS.ServicioDTO;
 import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
 import java.util.List;
@@ -46,10 +42,9 @@ public interface ISubsistemaGestionarOrden {
     public abstract PropuestaOperativaDTO generarPropuesta(String ruta, TipoUnidadDTO tipoUnidad, boolean requiereSeguroCarga);
 
     // Cotización
-    public abstract  CotizacionDTO generarCotizacion(SolicitudTransporteDTO solicitud, PropuestaOperativaDTO propuesta);
+    public abstract CotizacionDTO generarCotizacion(SolicitudTransporteDTO solicitud);
 
     // Oeden
-    public abstract DecisionClienteDTO registrarDecision(String tipoDecision, String observaciones);
-    public abstract OrdenTransporteDTO generarOrden(SolicitudTransporteDTO solicitud, PropuestaOperativaDTO propuesta, CotizacionDTO cotizacion);
+    public abstract OrdenTransporteDTO registrarOrden(String tipoDecision, String observaciones, SolicitudTransporteDTO solicitud, CotizacionDTO cotizacion);
    
 }

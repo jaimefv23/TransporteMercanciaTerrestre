@@ -29,10 +29,26 @@ public class GestorCliente {
     }
 
     public ClienteDTO registrarCliente(ClienteDTO cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("Cliente nulo");
+        }
+        for (ClienteDTO c : clienteBO.buscar(cliente.getRFC())) {
+            if (c.getRFC() != null && c.getRFC().equalsIgnoreCase(cliente.getRFC())) {
+                throw new IllegalArgumentException("Cliente ya registrado (ya existe un cliente con el RFC " + cliente.getRFC() + ")");
+            }
+        }
         return clienteBO.guardar(cliente);
     }
 
     public boolean actualizarCliente(ClienteDTO cliente) {
-        return clienteBO.actualizar(cliente);
+        if (cliente == null) {
+            throw new IllegalArgumentException("Cliente nulo");
+        }
+        boolean actualizado = clienteBO.actualizar(cliente);
+        if (!actualizado) {
+            throw new IllegalArgumentException("No se encontró al cliente");
+        }
+        return true;
     }
+    
 }

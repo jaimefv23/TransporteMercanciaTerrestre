@@ -13,6 +13,7 @@ import java.util.List;
  * @author Jaime
  */
 public class SolicitudTransporteDTO {
+
     private String folio;
     private LocalDate fechaCarga;
     private LocalDate fechaEntrega;
@@ -20,11 +21,12 @@ public class SolicitudTransporteDTO {
     private String observaciones;
     private String estado;
     private String motivoEstado;
-    
+
     private ClienteDTO cliente;
     private PuntoTrasladoDTO origen;
     private PuntoTrasladoDTO destino;
     private List<MercanciaDTO> mercancias = new ArrayList<>();
+    private PropuestaOperativaDTO propuesta;
 
     public SolicitudTransporteDTO() {
     }
@@ -129,6 +131,12 @@ public class SolicitudTransporteDTO {
     public void setMercancias(List<MercanciaDTO> mercancias) {
         this.mercancias = mercancias;
     }
-    
-    
+
+    public PropuestaOperativaDTO getPropuesta() {
+        return propuesta;
+    }
+
+    public void setPropuesta(PropuestaOperativaDTO propuesta) {
+        this.propuesta = propuesta;
+    }
 }
