@@ -216,10 +216,10 @@ public class PantallaEstimacionRuta extends JFrame {
             chkRutaA.setSelected(false);
             chkRutaB.setSelected(true);
             control.seleccionarRuta("B");
-        if (mapaA != null) {
+        }   
+        if (mapaA != null && mapaB != null) {
             mapaA.repaint();
             mapaB.repaint();
-            }
         }
     }
 

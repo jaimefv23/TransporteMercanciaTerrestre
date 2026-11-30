@@ -377,7 +377,7 @@ public class PantallaDecisionCliente extends JFrame {
         sepNotas.setForeground(COLOR_NARANJA);
         panelPrincipal.add(sepNotas);
 
-        txtNotasAcuerdos = new JTextArea("El Cliente autorizo presencialmente la solicitud de transporte.");
+        txtNotasAcuerdos = new JTextArea("");
         txtNotasAcuerdos.setFont(new Font("SansSerif", Font.PLAIN, 12));
         txtNotasAcuerdos.setLineWrap(true);
         txtNotasAcuerdos.setWrapStyleWord(true);
@@ -473,6 +473,9 @@ public class PantallaDecisionCliente extends JFrame {
         } else if (chkRechazarPropuesta.isSelected()) {
             tipo = "RECHAZAR";
         }
-        control.registrarDecisionCliente(tipo, txtNotasAcuerdos.getText());
+        String recoleccion = chkRecoleccionSi.isSelected() ? "Con recolección de mercancía" : "Sin recolección de mercancía";
+        String notas = txtNotasAcuerdos.getText().trim();
+        String observaciones = notas.isEmpty() ? recoleccion : recoleccion + " | " + notas;
+        control.registrarDecisionCliente(tipo, observaciones);
     }
 }
