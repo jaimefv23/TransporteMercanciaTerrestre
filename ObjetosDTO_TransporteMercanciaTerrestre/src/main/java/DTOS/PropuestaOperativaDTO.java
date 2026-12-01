@@ -4,13 +4,14 @@
  */
 package DTOS;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
  *
  * @author Jaime
  */
-public class PropuestaOperativaDTO {
+public class PropuestaOperativaDTO implements Serializable{
     
     private String idPropuesta;
     private LocalDate fecha;

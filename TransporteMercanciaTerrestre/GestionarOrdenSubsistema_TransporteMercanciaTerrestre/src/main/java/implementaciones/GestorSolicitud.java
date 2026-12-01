@@ -14,12 +14,15 @@ import java.util.List;
 
 import java.util.ArrayList;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  *
  * @author tolan
  */
-public class GestorSolicitud {
+    class GestorSolicitud {
+        
+    private static final Logger LOG = Logger.getLogger(GestorSolicitud.class.getName());
     
     private ISolicitudTransporteBO solicitudBO;
     private IMercanciaBO mercanciaBO;
@@ -34,7 +37,9 @@ public class GestorSolicitud {
             throw new IllegalArgumentException("Cliente nulo");
         }
         String folio = solicitudBO.generarFolio();
-        return crearSolicitud(folio, cliente, "EN_EVALUACION");
+        SolicitudTransporteDTO solicitud = crearSolicitud(folio, cliente, "EN_EVALUACION");
+        LOG.info("Solicitud creada: " + folio + " para el cliente " + cliente.getNombre());
+        return solicitud;
     }
 
     public List<SolicitudTransporteDTO> consultarSolicitudesPorCliente(String idCliente) {
@@ -50,6 +55,7 @@ public class GestorSolicitud {
         }
         if (vacio(mercancia.getNombre()) || mercancia.getCantidad() <= 0 || mercancia.getPeso() <= 0
                 || mercancia.getLargo() <= 0 || mercancia.getAncho() <= 0 || mercancia.getAlto() <= 0) {
+            LOG.warning("Mercancía rechazada en " + solicitud.getFolio() + ": datos incompletos o en cero");
             throw new IllegalArgumentException("Mercancía inválida");
         }
         asignarId(mercancia);
@@ -57,6 +63,8 @@ public class GestorSolicitud {
             aplicarValoresPorDefecto(mercancia);
         }
         agregarALista(solicitud, mercancia);
+        LOG.info("Mercancía agregada a " + solicitud.getFolio() + ": " + mercancia.getNombre()
+                + " (" + mercancia.getCantidad() + " pzas, " + mercancia.getPeso() + " kg)");
         return mercancia;
     }
 
@@ -64,7 +72,10 @@ public class GestorSolicitud {
         if (solicitud == null) {
             throw new IllegalArgumentException("Solicitud nula");
         }
-        return solicitudBO.guardar(solicitud);
+        SolicitudTransporteDTO guardada = solicitudBO.guardar(solicitud);
+        LOG.info("Solicitud guardada: " + guardada.getFolio() + " (" + guardada.getMercancias().size()
+                + " mercancía(s), estado " + guardada.getEstado() + ")");
+        return guardada;
     }
     
    public SolicitudTransporteDTO marcarSolicitudGenerada(SolicitudTransporteDTO solicitud) {
@@ -72,7 +83,9 @@ public class GestorSolicitud {
             throw new IllegalArgumentException("Solicitud nula");
         }
         asignarEstado(solicitud, "GENERADA (Lista p/ Flota)");
-        return solicitudBO.guardar(solicitud);
+        SolicitudTransporteDTO guardada = solicitudBO.guardar(solicitud);
+        LOG.info("Solicitud " + guardada.getFolio() + " marcada como GENERADA");
+        return guardada;
     }
 
     private void asignarEstado(SolicitudTransporteDTO solicitud, String estado) {

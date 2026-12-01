@@ -4,11 +4,13 @@
  */
 package DTOSInfraestructura;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Jaime
  */
-public class RutaDTOInfraestructura {
+public class RutaDTOInfraestructura implements Serializable{
     
     private String origen;
     private String destino;

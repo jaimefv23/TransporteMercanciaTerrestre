@@ -4,11 +4,13 @@
  */
 package DTOS;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Jaime
  */
-public class RutaDTO {
+public class RutaDTO implements Serializable{
     
     private String nombre;
     private String origen;

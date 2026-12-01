@@ -5,13 +5,16 @@
 package Implementaciones;
 
 import DTOSInfraestructura.CorreoDTOInfraestructura;
+import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 /**
  *
  * @author Jaime
  */
-public class GestorNotificacion {
+    class GestorNotificacion {
+        
+    private static final Logger LOG = Logger.getLogger(GestorNotificacion.class.getName());
     
     private static final Pattern FORMATO_CORREO = Pattern.compile("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
 
@@ -26,8 +29,11 @@ public class GestorNotificacion {
 
     public boolean enviarCorreo(CorreoDTOInfraestructura correo) {
         if (!validarCorreo(correo)) {
+            LOG.warning("Correo no enviado: destinatario inválido ("
+                    + (correo == null ? "sin datos" : correo.getDestinatario()) + ")");
             return false;
         }
+        LOG.info("Enviando correo a " + correo.getDestinatario() + " | asunto: " + correo.getAsunto());
         String jsonCorreo = convertirAJSON(correo);
         return apiCorreo.enviarCorreo(jsonCorreo);
     }

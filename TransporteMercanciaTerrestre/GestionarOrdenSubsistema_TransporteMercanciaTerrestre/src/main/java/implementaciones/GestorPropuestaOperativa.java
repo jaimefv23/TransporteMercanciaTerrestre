@@ -19,12 +19,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  *
  * @author tolan
  */
-public class GestorPropuestaOperativa {
+    class GestorPropuestaOperativa {
+        
+    private static final Logger LOG = Logger.getLogger(GestorPropuestaOperativa.class.getName());
     
     public static final String ESTADO_PROPUESTA = "PROPUESTA";
 
@@ -57,6 +60,7 @@ public class GestorPropuestaOperativa {
         for (RutaDTOInfraestructura r : rutasInfra) {
             rutas.add(convertirARutaDTO(r));
         }
+        LOG.info("Rutas obtenidas para " + solicitud.getFolio() + ": " + rutas.size() + " ruta(s)");
         return rutas;
     }
 
@@ -68,6 +72,7 @@ public class GestorPropuestaOperativa {
                 ciudad(solicitud.getOrigen()), ciudad(solicitud.getDestino()), ruta);
         rutaInfra = subsistemaRutas.obtenerRuta(rutaInfra);
         if (rutaInfra == null) {
+            LOG.warning("No se pudo obtener la ruta " + ruta + " para " + solicitud.getFolio());
             throw new IllegalStateException("Ruta no reconocida: " + ruta);
         }
         RutaDTO rutaDTO = convertirARutaDTO(rutaInfra);
@@ -76,6 +81,8 @@ public class GestorPropuestaOperativa {
         if (requiereSeguroCarga) {
             asignarSeguroCarga(solicitud);
         }
+        LOG.info("Propuesta generada para " + solicitud.getFolio() + ": ruta " + ruta + " (" + rutaDTO.getDistanciaKm()
+                + " km), unidad " + tipoUnidad.getNombre() + (requiereSeguroCarga ? ", con seguro" : ", sin seguro"));
         return solicitud;
     }
 

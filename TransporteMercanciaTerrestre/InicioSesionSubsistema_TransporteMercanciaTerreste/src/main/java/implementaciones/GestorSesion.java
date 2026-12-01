@@ -4,7 +4,6 @@
  */
 package implementaciones;
 
-import Almacen.AlmacenTemporal;
 import DTOS.UsuarioDTO;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +12,7 @@ import java.util.Map;
  *
  * @author tolan
  */
-public class GestorSesion {
+    class GestorSesion {
     
     private final Map<String, UsuarioDTO> sesionesActivas;
 

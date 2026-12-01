@@ -4,6 +4,7 @@
  */
 package DTOS;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,7 @@ import java.util.List;
  *
  * @author Jaime
  */
-public class SolicitudTransporteDTO {
+public class SolicitudTransporteDTO implements Serializable{
 
     private String folio;
     private LocalDate fechaCarga;

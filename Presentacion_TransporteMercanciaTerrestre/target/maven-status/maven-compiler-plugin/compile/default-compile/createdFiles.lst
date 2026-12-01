@@ -71,6 +71,7 @@ Pantallas\PantallaEditarSolicitudMercancia.class
 Pantallas\PantallaMenuClientes$5.class
 Pantallas\PantallaEditarCliente$1.class
 Pantallas\PantallaSeleccionUnidad$1.class
+Arranque\Iniciar$1.class
 Pantallas\PantallaEditarSolicitudMercancia$3.class
 Pantallas\PantallaRegistroSolicitudMercancia$5.class
 Pantallas\PantallaDetalleCliente$3.class
@@ -113,6 +114,7 @@ Pantallas\PantallaDecisionCliente.class
 Pantallas\PantallaAceptacionRegistrada$1.class
 Pantallas\PantallaRegistrarCliente.class
 Pantallas\PantallaMenuClientes$6.class
+Arranque\Iniciar$2.class
 Pantallas\PantallaDecisionCliente$1.class
 Pantallas\PantallaInicioSesion$3.class
 Pantallas\PantallaMotivoCancelacion$4.class

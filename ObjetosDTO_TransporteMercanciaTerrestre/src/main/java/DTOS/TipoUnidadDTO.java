@@ -4,11 +4,13 @@
  */
 package DTOS;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Jaime
  */
-public class TipoUnidadDTO {
+public class TipoUnidadDTO implements Serializable{
     
     private String idTipoUnidad;
     private String nombre;

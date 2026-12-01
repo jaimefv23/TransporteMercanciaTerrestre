@@ -4,11 +4,13 @@
  */
 package DTOS;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Jaime
  */
-public class PuntoTrasladoDTO {
+public class PuntoTrasladoDTO implements Serializable {
     private String idPuntoTraslado;
     private String calle;
     private String numero;

@@ -17,12 +17,15 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.logging.Logger;
 
 /**
  *
  * @author tolan
  */
-public class GestorEvaluacion {
+    class GestorEvaluacion {
+        
+    private static final Logger LOG = Logger.getLogger(GestorEvaluacion.class.getName());
 
     public static final String VIABLE = "VIABLE";
     public static final String NO_VIABLE = "NO_VIABLE";
@@ -63,10 +66,11 @@ public class GestorEvaluacion {
         }
         unidadesCompatibles = compatibles.size();
 
-        if (problemas.isEmpty() && unidadesCompatibles > 0) {
-            return crearEvaluacion(VIABLE);
-        }
-        return crearEvaluacion(NO_VIABLE);
+        String resultado = (problemas.isEmpty() && unidadesCompatibles > 0) ? VIABLE : NO_VIABLE;
+        LOG.info("Evaluación de " + folio + ": " + resultado + " (peso " + pesoTotal + " kg, volumen "
+                + volumenTotal + " m3, " + unidadesCompatibles + " unidad(es) compatibles)"
+                + (problemas.isEmpty() ? "" : " problemas: " + problemas));
+        return crearEvaluacion(resultado);
     }
 
     private void validarDatosSolicitud(SolicitudTransporteDTO solicitud) {

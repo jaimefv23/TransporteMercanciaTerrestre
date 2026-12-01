@@ -13,6 +13,7 @@ import DTOS.PropuestaOperativaDTO;
 import DTOS.SolicitudTransporteDTO;
 import java.time.LocalDate;
 import java.util.UUID;
+import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -20,7 +21,9 @@ import java.util.regex.Pattern;
  *
  * @author tolan
  */
-public class GestorCotizacion {
+    class GestorCotizacion {
+        
+    private static final Logger LOG = Logger.getLogger(GestorCotizacion.class.getName());    
 
     public static final String ESTADO_VIGENTE = "VIGENTE";
     public static final String PRINCIPAL = "PRINCIPAL";
@@ -75,6 +78,8 @@ public class GestorCotizacion {
             sumarImporte(detalle);
         }
         calcularTotales(redondear(subtotal), 0.0, TASA_IVA);
+        LOG.info("Cotización generada para " + solicitud.getFolio() + ": " + cotizacion.getDetalles().size()
+                + " concepto(s), total $" + String.format("%,.2f", cotizacion.getTotal()) + " MXN");
         return cotizacion;
     }
 

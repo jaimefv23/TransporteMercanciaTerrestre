@@ -7,12 +7,15 @@ import BOs.IClienteBO;
 import DTOS.ClienteDTO;
 import BOs.FabricaBO;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  *
  * @author tolan
  */
-public class GestorCliente {
+    class GestorCliente {
+        
+    private static final Logger LOG = Logger.getLogger(GestorCliente.class.getName());
     
     private IClienteBO clienteBO;
 
@@ -34,10 +37,13 @@ public class GestorCliente {
         }
         for (ClienteDTO c : clienteBO.buscar(cliente.getRFC())) {
             if (c.getRFC() != null && c.getRFC().equalsIgnoreCase(cliente.getRFC())) {
+                LOG.warning("Registro rechazado: ya existe un cliente con el RFC " + cliente.getRFC());
                 throw new IllegalArgumentException("Cliente ya registrado (ya existe un cliente con el RFC " + cliente.getRFC() + ")");
             }
         }
-        return clienteBO.guardar(cliente);
+        ClienteDTO registrado = clienteBO.guardar(cliente);
+        LOG.info("Cliente registrado: " + registrado.getIdCliente() + " - " + registrado.getNombre());
+        return registrado;
     }
 
     public boolean actualizarCliente(ClienteDTO cliente) {
@@ -46,8 +52,10 @@ public class GestorCliente {
         }
         boolean actualizado = clienteBO.actualizar(cliente);
         if (!actualizado) {
+            LOG.warning("No se pudo actualizar, cliente no encontrado: " + cliente.getIdCliente());
             throw new IllegalArgumentException("No se encontró al cliente");
         }
+        LOG.info("Cliente actualizado: " + cliente.getIdCliente() + " - " + cliente.getNombre());
         return true;
     }
     

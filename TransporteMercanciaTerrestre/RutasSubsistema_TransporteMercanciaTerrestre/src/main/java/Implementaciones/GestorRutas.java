@@ -8,6 +8,7 @@ import DTOSInfraestructura.RutaDTOInfraestructura;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,8 +16,10 @@ import java.util.regex.Pattern;
  *
  * @author Jaime
  */
-public class GestorRutas {
+    class GestorRutas {
     
+     private static final Logger LOG = Logger.getLogger(GestorRutas.class.getName());    
+     
     private static final String[] NOMBRES = {"A", "B"};
     // OpenRouteService solo calcula rutas alternativas en trayectos de hasta 100 km;
     // en línea recta usamos 75 km para dejar margen (por carretera siempre es más)
@@ -37,17 +40,22 @@ public class GestorRutas {
         if (ruta == null || vacio(ruta.getOrigen()) || vacio(ruta.getDestino())) {
             throw new IllegalArgumentException("Origen y destino requeridos");
         }
+        LOG.info("Consultando rutas: " + ruta.getOrigen() + " -> " + ruta.getDestino());
         double[] coordOrigen = obtenerCoordenadas(ruta.getOrigen());
         double[] coordDestino = obtenerCoordenadas(ruta.getDestino());
         if (coordOrigen == null || coordDestino == null) {
+            LOG.warning("No se pudo ubicar " + (coordOrigen == null ? ruta.getOrigen() : ruta.getDestino()));
             throw new IllegalStateException("No se pudo ubicar la ciudad de origen o de destino");
         }
         String jsonPeticion = convertirAJSON(coordOrigen, coordDestino);
         String jsonRespuesta = apiRutas.calcularRutas(jsonPeticion);
         List<RutaDTOInfraestructura> rutas = jsonRespuesta == null ? new ArrayList<>() : convertirDesdeJSON(jsonRespuesta);
         if (rutas.isEmpty()) {
+            LOG.warning("El servicio no regresó rutas para " + ruta.getOrigen() + " -> " + ruta.getDestino());
             throw new IllegalStateException("No se encontraron rutas");
         }
+        LOG.info(String.format(Locale.US, "%d ruta(s) calculada(s) (%.1f km en línea recta)",
+                rutas.size(), distanciaEnLineaRecta(coordOrigen, coordDestino)));
         for (RutaDTOInfraestructura r : rutas) {
             r.setOrigen(ruta.getOrigen());
             r.setDestino(ruta.getDestino());

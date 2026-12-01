@@ -18,12 +18,15 @@ import Interfaces.ISubsistemaNotificacion;
 import java.time.LocalDate;
 import java.util.Locale;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  *
  * @author tolan
  */
-public class GestorOrden {
+    class GestorOrden {
+        
+    private static final Logger LOG = Logger.getLogger(GestorOrden.class.getName());    
 
     private IOrdenTransporteBO ordenBO;
     private ISubsistemaNotificacion subsistemaNotificacion;
@@ -52,12 +55,23 @@ public class GestorOrden {
             agregarSeguroCarga(condiciones);
         }
         OrdenTransporteDTO orden = crearOrden(solicitud, cotizacion, decision, solicitud.getFolio());
+        LOG.info("Orden creada: " + orden.getFolio() + " a partir de la solicitud " + solicitud.getFolio()
+                + " (decisión " + decision.getTipoDecision() + ")");
         orden = ordenBO.guardar(orden);
+        LOG.info("Orden guardada: " + orden.getFolio() + ", importe autorizado $"
+                + String.format("%,.2f", orden.getImporteAutorizado()) + " MXN");
 
         ClienteDTO cliente = solicitud.getCliente();
         if (cliente != null && cliente.getCorreo() != null && !cliente.getCorreo().isBlank()) {
             CorreoDTOInfraestructura correo = armarCorreo(orden, cliente);
-            subsistemaNotificacion.enviarCorreo(correo);
+            boolean enviado = subsistemaNotificacion.enviarCorreo(correo);
+            if (enviado) {
+                LOG.info("Correo de la orden " + orden.getFolio() + " enviado a " + cliente.getCorreo());
+            } else {
+                LOG.warning("No se pudo enviar el correo de la orden " + orden.getFolio() + " a " + cliente.getCorreo());
+            }
+        } else {
+            LOG.warning("La orden " + orden.getFolio() + " no se notificó: el cliente no tiene correo");
         }
         return orden;
     }

@@ -4,7 +4,6 @@
  */
 package implementaciones;
 
-import Almacen.AlmacenTemporal;
 import BOs.IUsuarioBO;
 import DTOS.UsuarioDTO;
 import BOs.FabricaBO;
@@ -13,7 +12,7 @@ import BOs.FabricaBO;
  *
  * @author tolan
  */
-public class ValidadorCredenciales {
+    class ValidadorCredenciales {
     
     private IUsuarioBO usuarioBO;
 

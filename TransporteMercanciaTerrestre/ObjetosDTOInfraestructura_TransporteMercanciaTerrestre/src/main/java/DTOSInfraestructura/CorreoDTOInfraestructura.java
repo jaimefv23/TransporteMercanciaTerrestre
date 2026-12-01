@@ -4,11 +4,13 @@
  */
 package DTOSInfraestructura;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Jaime
  */
-public class CorreoDTOInfraestructura {
+public class CorreoDTOInfraestructura implements Serializable{
     
     private String destinatario;
     private String asunto;
