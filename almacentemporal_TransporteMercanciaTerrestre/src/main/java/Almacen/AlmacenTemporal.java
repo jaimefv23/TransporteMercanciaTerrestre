@@ -78,7 +78,7 @@ public class AlmacenTemporal {
         previa.setCliente(alejandro);
         previa.setFechaCarga(LocalDate.now().minusDays(10));
         previa.setFechaEntrega(LocalDate.now().minusDays(9));
-        previa.setEstado("GENERADA (Lista p/ Flota)");
+        previa.setEstado("CREADA");
         previa.setOrigen(new PuntoTraslado("PT-1", "Av. Sonora", "100", "Centro", "85000", "Cd. Obregón", "Sonora",
                 "", "Alejandro", "6442583713", "08:00 - 12:00"));
         previa.setDestino(new PuntoTraslado("PT-2", "Blvd. Kino", "250", "Pitic", "83150", "Hermosillo", "Sonora",

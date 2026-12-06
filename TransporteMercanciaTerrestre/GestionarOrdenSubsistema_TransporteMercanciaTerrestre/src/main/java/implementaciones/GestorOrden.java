@@ -104,7 +104,7 @@ import java.util.logging.Logger;
         orden.setIdOrdenTransporte("OT-" + numero);
         orden.setFolio("ORD-" + numero);
         orden.setFechaEmision(decision.getFechaDecision());
-        orden.setEstado("GENERADA (Lista p/ Flota)");
+        orden.setEstado("CREADA");
         orden.setImporteAutorizado(cotizacion.getTotal());
         String obs = decision.getObservaciones();
         orden.setCondicionesAcordadas(obs == null || obs.isBlank() ? condiciones : condiciones + " | " + obs.trim());

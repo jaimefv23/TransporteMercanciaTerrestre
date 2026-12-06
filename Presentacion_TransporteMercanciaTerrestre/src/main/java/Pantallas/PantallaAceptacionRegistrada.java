@@ -121,7 +121,7 @@ public class PantallaAceptacionRegistrada extends JFrame {
 
         // Columna Derecha
         addLabeledValue(panelPrincipal, "Fecha:", fechaHoy, 440, 140, 60, 200);
-        addLabeledValue(panelPrincipal, "Estado:", "ACEPTADA (Lista p/ Flota)", 440, 168, 60, 300);
+        addLabeledValue(panelPrincipal, "Estado:", "CREADA  ", 440, 168, 60, 300);
 
         JSeparator sepMetadatos = new JSeparator();
         sepMetadatos.setBounds(30, 200, 875, 2);

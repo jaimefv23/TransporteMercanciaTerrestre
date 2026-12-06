@@ -82,7 +82,7 @@ import java.util.logging.Logger;
         if (solicitud == null) {
             throw new IllegalArgumentException("Solicitud nula");
         }
-        asignarEstado(solicitud, "GENERADA (Lista p/ Flota)");
+        asignarEstado(solicitud, "CREADA");
         SolicitudTransporteDTO guardada = solicitudBO.guardar(solicitud);
         LOG.info("Solicitud " + guardada.getFolio() + " marcada como GENERADA");
         return guardada;
