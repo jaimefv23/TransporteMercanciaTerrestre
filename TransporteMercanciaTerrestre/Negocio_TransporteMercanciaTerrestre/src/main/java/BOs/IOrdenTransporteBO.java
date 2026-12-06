@@ -5,6 +5,7 @@
 package BOs;
 
 import DTOS.OrdenTransporteDTO;
+import java.util.List;
 
 /**
  *
@@ -16,4 +17,8 @@ public interface IOrdenTransporteBO {
  
     public abstract OrdenTransporteDTO guardar(OrdenTransporteDTO orden);
  
+    // CU-02
+    public abstract List<OrdenTransporteDTO> consultarPorEstado(String estado);
+
+    public abstract OrdenTransporteDTO actualizar(OrdenTransporteDTO orden);
 }

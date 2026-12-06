@@ -27,6 +27,11 @@
             <artifactId>InicioSesionSubsistema_TransporteMercanciaTerreste</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>GestionAsignacionSubsistema_TransporteMercanciaTerrestre</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
     
     <properties>

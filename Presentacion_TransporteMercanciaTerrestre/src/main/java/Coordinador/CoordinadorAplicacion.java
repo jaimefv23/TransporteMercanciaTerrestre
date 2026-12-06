@@ -1,16 +1,21 @@
 package Coordinador;
 
 import Control.ControlMercanciaTerrestre;
+import DTOS.AsignacionOrdenDTO;
 import DTOS.ClienteDTO;
 import DTOS.CotizacionDTO;
 import DTOS.MercanciaDTO;
+import DTOS.OperadorDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
 import DTOS.RutaDTO;
 import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
+import DTOS.UnidadDTO;
 import DTOS.UsuarioDTO;
 import Pantallas.PantallaAceptacionRegistrada;
+import Pantallas.PantallaAsignarOperador;
+import Pantallas.PantallaAsignarVehiculo;
 import Pantallas.PantallaCotizacion;
 import Pantallas.PantallaDecisionCliente;
 import Pantallas.PantallaDetalleCliente;
@@ -21,7 +26,9 @@ import Pantallas.PantallaEvaluacionSolicitud;
 import Pantallas.PantallaInicioSesion;
 import Pantallas.PantallaMenuClientes;
 import Pantallas.PantallaMotivoCancelacion;
+import Pantallas.PantallaOrdenAprobadaParaFlota;
 import Pantallas.PantallaOrdenGenerada;
+import Pantallas.PantallaOrdenesPendientes;
 import Pantallas.PantallaRegistrarCliente;
 import Pantallas.PantallaRegistroSolicitudFechas;
 import Pantallas.PantallaRegistroSolicitudMercancia;
@@ -211,5 +218,22 @@ public class CoordinadorAplicacion {
             PantallaSolicitarModificacion d = new PantallaSolicitarModificacion(ventanaActual, controlParaVistas);
             mostrarDialogo(d);
         });
+    }
+    
+    // CU-02 Asignar Ordenes
+    public void mostrarOrdenesPendientes(List<OrdenTransporteDTO> ordenes) {
+        mostrar(new PantallaOrdenesPendientes(controlParaVistas, ordenes));
+    }
+
+    public void mostrarAsignarVehiculo(OrdenTransporteDTO orden, List<UnidadDTO> unidades) {
+        mostrar(new PantallaAsignarVehiculo(controlParaVistas, orden, unidades));
+    }
+
+    public void mostrarAsignarOperador(AsignacionOrdenDTO asignacion, List<OperadorDTO> operadores) {
+        mostrar(new PantallaAsignarOperador(controlParaVistas, asignacion, operadores));
+    }
+
+    public void mostrarOrdenAprobadaParaFlota(AsignacionOrdenDTO asignacion) {
+        mostrar(new PantallaOrdenAprobadaParaFlota(controlParaVistas, asignacion));
     }
 }

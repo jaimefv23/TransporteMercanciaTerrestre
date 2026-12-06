@@ -39,6 +39,8 @@ public class PantallaMenuClientes extends JFrame {
     private JTable tblClientes;
     private DefaultTableModel modeloTabla;
     private List<ClienteDTO> clientesActuales;
+    
+    private JButton btnAsignarOrdenes;
 
     private static final Color COLOR_FONDO = new Color(54, 54, 54);
     private static final Color COLOR_PANEL_INTERNO = new Color(42, 42, 42);
@@ -286,6 +288,27 @@ public class PantallaMenuClientes extends JFrame {
         btnRegistrarCliente.addActionListener(this::btnRegistrarClienteActionPerformed);
         panelPrincipal.add(btnRegistrarCliente);
 
+        btnAsignarOrdenes = new JButton("Asignar Órdenes") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(COLOR_NARANJA);
+                g2.fill(new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), 16, 16));
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
+        btnAsignarOrdenes.setBounds(120, 445, 150, 35);
+        btnAsignarOrdenes.setFont(new Font("SansSerif", Font.BOLD, 13));
+        btnAsignarOrdenes.setForeground(Color.WHITE);
+        btnAsignarOrdenes.setContentAreaFilled(false);
+        btnAsignarOrdenes.setBorderPainted(false);
+        btnAsignarOrdenes.setFocusPainted(false);
+        btnAsignarOrdenes.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnAsignarOrdenes.addActionListener(this::btnAsignarOrdenesActionPerformed);
+        panelPrincipal.add(btnAsignarOrdenes);
+        
         setContentPane(panelPrincipal);
     }
 
@@ -327,5 +350,9 @@ public class PantallaMenuClientes extends JFrame {
 
     private void btnRegistrarClienteActionPerformed(ActionEvent evt) {
         control.irARegistrarCliente();
+    }
+    
+    private void btnAsignarOrdenesActionPerformed(ActionEvent evt) {
+        control.irAOrdenesPendientes();
     }
 }

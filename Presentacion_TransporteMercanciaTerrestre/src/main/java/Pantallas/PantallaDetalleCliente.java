@@ -259,7 +259,7 @@ public class PantallaDetalleCliente extends JFrame {
     
     private String folioAMostrar(SolicitudTransporteDTO sol) {
         String folio = sol.getFolio();
-        if (folio != null && sol.getEstado() != null && sol.getEstado().startsWith("GENERADA")) {
+         if (folio != null && "CREADA".equals(sol.getEstado())) {
             return folio.replace("SOL-", "ORD-");
         }
         return folio;

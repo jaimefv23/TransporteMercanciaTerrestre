@@ -1,8 +1,11 @@
+DTOS\UnidadDTO.class
+DTOS\OperadorDTO.class
 DTOS\CotizacionDTO.class
 DTOS\EvaluacionTrasladoDTO.class
 DTOS\RutaDTO.class
 DTOS\ClienteDTO.class
 DTOS\UsuarioDTO.class
+DTOS\AsignacionOrdenDTO.class
 DTOS\DecisionClienteDTO.class
 DTOS\DetalleCotizacionDTO.class
 DTOS\ServicioDTO.class

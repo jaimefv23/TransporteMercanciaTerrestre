@@ -30,7 +30,7 @@ public class SolicitudTransporteBO implements ISolicitudTransporteBO {
 
     @Override
     public String generarFolio() {
-        return "SOL-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+        return String.format("SOL-%04d", almacen.getSolicitudes().size() + 1);
     }
 
     @Override

@@ -65,4 +65,17 @@ public class FabricaBO {
     public static IOrdenTransporteBO crearOrdenTransporteBO() {
         return new OrdenTransporteBO();
     }
+    
+    // CU-02
+    public static IUnidadBO crearUnidadBO() {
+        return new UnidadBO();
+    }
+
+    public static IOperadorBO crearOperadorBO() {
+        return new OperadorBO();
+    }
+
+    public static IAsignacionOrdenBO crearAsignacionOrdenBO() {
+        return new AsignacionOrdenBO();
+    }
 }

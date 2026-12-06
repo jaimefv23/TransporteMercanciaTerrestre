@@ -3,6 +3,8 @@ package Control;
 import Coordinador.CoordinadorAplicacion;
 import Validaciones.ValidadorPresentacion;
 import DTOS.*;
+import Implementaciones.SubsistemaGestionAsignacion;
+import Interfaces.ISubsistemaGestionAsignacion;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
@@ -24,6 +26,9 @@ public class ControlMercanciaTerrestre {
     private final ISubsistemaGestionarOrden gestionarOrden = new SubsistemaGestionarOrden();
     private final ISubsistemaInicioSesion inicioSesion = new SubsistemaInicioSesion();
 
+    // CU-02 
+    private final ISubsistemaGestionAsignacion gestionAsignacion = new SubsistemaGestionAsignacion();
+    
     private UsuarioDTO usuarioActual;
     private ClienteDTO clienteSeleccionado;
     private SolicitudTransporteDTO solicitudActual;
@@ -37,6 +42,10 @@ public class ControlMercanciaTerrestre {
     
     private String tipoDecision;
     private String observacionesDecision;
+    
+    // CU-02 
+    private OrdenTransporteDTO ordenPorAsignar;
+    private AsignacionOrdenDTO asignacionActual;
 
     public ControlMercanciaTerrestre(CoordinadorAplicacion coordinador) {
         this.coordinador = coordinador;
@@ -570,4 +579,88 @@ public class ControlMercanciaTerrestre {
         return validador;
     }
 
+    // CU-02 (ASIGNAR ORDENES) !!!!!!!!!
+    public void irAOrdenesPendientes() {
+        ordenPorAsignar = null;
+        asignacionActual = null;
+        coordinador.mostrarOrdenesPendientes(gestionAsignacion.consultarOrdenesPendientes());
+    }
+
+    public void seleccionarOrdenPendiente(OrdenTransporteDTO orden) {
+        try {
+            List<UnidadDTO> unidades = gestionAsignacion.consultarUnidades(orden);
+            if (!hayUnidadDisponible(unidades)) {
+                coordinador.mostrarAdvertencia("No hay ni una unidad disponible actualmente, intente después.");
+                return;
+            }
+            ordenPorAsignar = orden;
+            asignacionActual = null;
+            coordinador.mostrarAsignarVehiculo(orden, unidades);
+        } catch (IllegalArgumentException e) {
+            coordinador.mostrarError(e.getMessage());
+        }
+    }
+
+    public void irAAsignarOperador(UnidadDTO unidad) {
+        if (unidad == null) {
+            coordinador.mostrarAdvertencia("Seleccione un vehículo para continuar.");
+            return;
+        }
+        try {
+            AsignacionOrdenDTO asignacion = gestionAsignacion.asignarUnidad(ordenPorAsignar, unidad);
+            List<OperadorDTO> operadores = gestionAsignacion.consultarOperadores(ordenPorAsignar);
+            if (!hayOperadorDisponible(operadores)) {
+                coordinador.mostrarAdvertencia("No hay ni un operador disponible actualmente, intente después.");
+                irAOrdenesPendientes();
+                return;
+            }
+            asignacionActual = asignacion;
+            coordinador.mostrarAsignarOperador(asignacionActual, operadores);
+        } catch (IllegalArgumentException e) {
+            coordinador.mostrarError(e.getMessage());
+        }
+    }
+
+    public void finalizarAsignacion(OperadorDTO operador) {
+        if (operador == null) {
+            coordinador.mostrarAdvertencia("Seleccione un operador para continuar.");
+            return;
+        }
+        try {
+            asignacionActual = gestionAsignacion.asignarOperador(asignacionActual, operador);
+            OrdenTransporteDTO ordenAsignada = gestionAsignacion.finalizarAsignacion(asignacionActual);
+            asignacionActual.setOrden(ordenAsignada);
+            coordinador.mostrarOrdenAprobadaParaFlota(asignacionActual);
+            ordenPorAsignar = null;
+        } catch (IllegalArgumentException e) {
+            coordinador.mostrarError(e.getMessage());
+        }
+    }
+
+    public void regresarAOrdenesPendientes() {
+        irAOrdenesPendientes();
+    }
+
+    public void regresarAAsignarVehiculo() {
+        seleccionarOrdenPendiente(ordenPorAsignar);
+    }
+
+    private boolean hayUnidadDisponible(List<UnidadDTO> unidades) {
+        for (UnidadDTO u : unidades) {
+            if ("DISPONIBLE".equals(u.getDisponibilidad())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean hayOperadorDisponible(List<OperadorDTO> operadores) {
+        for (OperadorDTO o : operadores) {
+            if ("DISPONIBLE".equals(o.getDisponibilidad())) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
 }

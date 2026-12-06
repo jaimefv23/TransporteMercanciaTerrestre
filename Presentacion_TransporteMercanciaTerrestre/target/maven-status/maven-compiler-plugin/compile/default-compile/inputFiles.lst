@@ -2,6 +2,8 @@ C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_Transp
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Control\ControlMercanciaTerrestre.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Coordinador\CoordinadorAplicacion.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaAceptacionRegistrada.java
+C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaAsignarOperador.java
+C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaAsignarVehiculo.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaCotizacion.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaDecisionCliente.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaDetalleCliente.java
@@ -12,6 +14,8 @@ C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_Transp
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaInicioSesion.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaMenuClientes.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaMotivoCancelacion.java
+C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaOrdenAprobadaParaFlota.java
+C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaOrdenesPendientes.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaOrdenGenerada.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaRegistrarCliente.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaRegistroSolicitudFechas.java
@@ -19,5 +23,6 @@ C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_Transp
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaRevisarCotizacion.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaSeleccionUnidad.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\PantallaSolicitarModificacion.java
+C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Pantallas\TarjetaDisponibilidad.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Simuladores\CiudadesSonora.java
 C:\Users\Jaime\Documents\GitHub\TransporteMercanciaTerrestre\Presentacion_TransporteMercanciaTerrestre\src\main\java\Validaciones\ValidadorPresentacion.java

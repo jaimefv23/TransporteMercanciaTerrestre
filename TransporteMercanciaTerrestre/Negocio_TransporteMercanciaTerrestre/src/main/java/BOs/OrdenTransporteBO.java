@@ -9,6 +9,7 @@ import DTOS.OrdenTransporteDTO;
 import Entidades.OrdenTransporte;
 import Entidades.SolicitudTransporte;
 import Mappers.OrdenTransporteMapper;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,5 +61,38 @@ public class OrdenTransporteBO implements IOrdenTransporteBO {
         }
         ordenes.add(entidad);
         return mapper.aDTO(entidad);
+    }
+
+    @Override
+    public List<OrdenTransporteDTO> consultarPorEstado(String estado) {
+       List<OrdenTransporte> resultado = new ArrayList<>();
+        for (OrdenTransporte o : almacen.getOrdenes()) {
+            if (estado != null && estado.equals(o.getEstado())) {
+                resultado.add(o);
+            }
+        }
+        List<OrdenTransporteDTO> lista = new ArrayList<>();
+        for (OrdenTransporte o : resultado) {
+            lista.add(mapper.aDTO(o));
+        }
+        return lista;
+    }
+
+    @Override
+    public OrdenTransporteDTO actualizar(OrdenTransporteDTO orden) {
+    if (orden == null) {
+            throw new IllegalArgumentException("La orden no puede ser nula");
+            }
+            for (OrdenTransporte existente : almacen.getOrdenes()) {
+                if (existente.getFolio().equals(orden.getFolio())) {
+                    OrdenTransporte nueva = mapper.aEntidad(orden);
+                    existente.setEstado(nueva.getEstado());
+                    existente.setFechaSalida(nueva.getFechaSalida());
+                    existente.setImporteAutorizado(nueva.getImporteAutorizado());
+                    existente.setCondicionesAcordadas(nueva.getCondicionesAcordadas());
+                    return mapper.aDTO(existente);
+                }
+            }
+            throw new IllegalArgumentException("No existe la orden con folio " + orden.getFolio());    
     }
 }

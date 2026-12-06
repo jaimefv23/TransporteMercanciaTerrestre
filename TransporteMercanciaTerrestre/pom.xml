@@ -17,6 +17,7 @@
         <module>NotificacionSubsistema_TransporteMercanciaTerrestre</module>
         <module>RutasSubsistema_TransporteMercanciaTerrestre</module>
         <module>APIFake_TransporteMercanciaTerrestre</module>
+        <module>GestionAsignacionSubsistema_TransporteMercanciaTerrestre</module>
     </modules>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
