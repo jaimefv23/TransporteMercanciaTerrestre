@@ -9,6 +9,7 @@ import BOs.IOrdenTransporteBO;
 import DTOS.ClienteDTO;
 import DTOS.CotizacionDTO;
 import DTOS.DecisionClienteDTO;
+import DTOS.MercanciaDTO;
 import DTOS.OrdenTransporteDTO;
 import DTOS.PropuestaOperativaDTO;
 import DTOS.SolicitudTransporteDTO;
@@ -16,6 +17,8 @@ import DTOSInfraestructura.CorreoDTOInfraestructura;
 import Implementaciones.SubsistemaNotificacion;
 import Interfaces.ISubsistemaNotificacion;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.logging.Logger;
@@ -108,6 +111,7 @@ import java.util.logging.Logger;
         orden.setImporteAutorizado(cotizacion.getTotal());
         String obs = decision.getObservaciones();
         orden.setCondicionesAcordadas(obs == null || obs.isBlank() ? condiciones : condiciones + " | " + obs.trim());
+        completarDatosOrden(orden, solicitud);
         return orden;
     }
     
@@ -121,5 +125,36 @@ import java.util.logging.Logger;
                 + String.format(Locale.US, "Importe autorizado: $%,.2f MXN%n", orden.getImporteAutorizado())
                 + "\nTransporte Terrestre de Mercancías";
         return new CorreoDTOInfraestructura(cliente.getCorreo(), asunto, mensaje);
+    }
+     
+     private void completarDatosOrden(OrdenTransporteDTO orden, SolicitudTransporteDTO solicitud) {
+        PropuestaOperativaDTO propuesta = solicitud.getPropuesta();
+        orden.setFechaSalida(solicitud.getFechaCarga());
+        orden.setTipoUnidad(propuesta.getTipoUnidadSugerida());
+        orden.setCliente(solicitud.getCliente() != null ? solicitud.getCliente().getNombre() : "");
+        orden.setOrigen(solicitud.getOrigen() != null ? solicitud.getOrigen().getCiudad() : "");
+        orden.setDestino(solicitud.getDestino() != null ? solicitud.getDestino().getCiudad() : "");
+        orden.setMercancia(armarMercancia(solicitud));
+        orden.setTiempoEstimado(propuesta.getTiempoEstimado());
+        orden.setRuta(propuesta.getRutaSeleccionada() != null ? "Ruta " + propuesta.getRutaSeleccionada().getNombre() : "");
+        orden.setServicios(armarServicios(propuesta));
+    }
+
+    private String armarMercancia(SolicitudTransporteDTO solicitud) {
+        List<String> nombres = new ArrayList<>();
+        for (MercanciaDTO m : solicitud.getMercancias()) {
+            nombres.add(m.getNombre());
+        }
+        return String.join(", ", nombres);
+    }
+
+    private List<String> armarServicios(PropuestaOperativaDTO propuesta) {
+        List<String> servicios = new ArrayList<>();
+        servicios.add("Traslado Base");
+        servicios.add("Maniobra Especial de Carga");
+        if (propuesta.isRequiereSeguroCarga()) {
+            servicios.add("Seguro Adicional de Carga");
+        }
+        return servicios;
     }
 }

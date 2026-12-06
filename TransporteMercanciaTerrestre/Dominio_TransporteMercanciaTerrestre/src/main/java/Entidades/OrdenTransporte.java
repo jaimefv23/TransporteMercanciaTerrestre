@@ -5,6 +5,8 @@
 package Entidades;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -20,6 +22,16 @@ public class OrdenTransporte {
     private String condicionesAcordadas;
     private SolicitudTransporte solicitud;
     private Cotizacion cotizacion;
+    
+    private LocalDate fechaSalida;
+    private TipoUnidad tipoUnidad;
+    private String cliente;
+    private String origen;
+    private String destino;
+    private String mercancia;
+    private String tiempoEstimado;
+    private String ruta;
+    private List<String> servicios = new ArrayList<>();
 
     public OrdenTransporte() {
     }
@@ -87,6 +99,76 @@ public class OrdenTransporte {
     public void setCotizacion(Cotizacion cotizacion) {
         this.cotizacion = cotizacion;
     }
-    
-    
+
+    public LocalDate getFechaSalida() {
+        return fechaSalida;
+    }
+
+    public void setFechaSalida(LocalDate fechaSalida) {
+        this.fechaSalida = fechaSalida;
+    }
+
+    public TipoUnidad getTipoUnidad() {
+        return tipoUnidad;
+    }
+
+    public void setTipoUnidad(TipoUnidad tipoUnidad) {
+        this.tipoUnidad = tipoUnidad;
+    }
+
+    public String getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(String cliente) {
+        this.cliente = cliente;
+    }
+
+    public String getOrigen() {
+        return origen;
+    }
+
+    public void setOrigen(String origen) {
+        this.origen = origen;
+    }
+
+    public String getDestino() {
+        return destino;
+    }
+
+    public void setDestino(String destino) {
+        this.destino = destino;
+    }
+
+    public String getMercancia() {
+        return mercancia;
+    }
+
+    public void setMercancia(String mercancia) {
+        this.mercancia = mercancia;
+    }
+
+    public String getTiempoEstimado() {
+        return tiempoEstimado;
+    }
+
+    public void setTiempoEstimado(String tiempoEstimado) {
+        this.tiempoEstimado = tiempoEstimado;
+    }
+
+    public String getRuta() {
+        return ruta;
+    }
+
+    public void setRuta(String ruta) {
+        this.ruta = ruta;
+    }
+
+    public List<String> getServicios() {
+        return servicios;
+    }
+
+    public void setServicios(List<String> servicios) {
+        this.servicios = servicios;
+    }
 }
