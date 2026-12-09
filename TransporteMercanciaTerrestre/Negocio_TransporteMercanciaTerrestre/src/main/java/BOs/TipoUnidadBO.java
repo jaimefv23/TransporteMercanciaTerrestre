@@ -4,9 +4,10 @@
  */
 package BOs;
 
-import Almacen.AlmacenTemporal;
 import DTOS.TipoUnidadDTO;
-import Entidades.TipoUnidad;
+import Entidades.TipoUnidadEntidad;
+import Excepciones.PersistenciaException;
+import Interfaces.ITipoUnidadDAO;
 import Mappers.TipoUnidadMapper;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,18 +17,18 @@ import java.util.List;
  * @author Jaime
  */
 public class TipoUnidadBO implements ITipoUnidadBO {
-    
-    private final AlmacenTemporal almacen;
+
+    private final ITipoUnidadDAO tipoUnidadDAO;
     private final TipoUnidadMapper mapper;
 
-    TipoUnidadBO() {
-        this.almacen = AlmacenTemporal.getInstancia();
+    TipoUnidadBO(ITipoUnidadDAO tipoUnidadDAO) {
+        this.tipoUnidadDAO = tipoUnidadDAO;
         this.mapper = new TipoUnidadMapper();
     }
 
     @Override
     public List<TipoUnidadDTO> consultarTodos() {
-        return mapper.aDTOLista(almacen.getTiposUnidad());
+        return mapper.aDTOLista(obtenerTodos());
     }
 
     @Override
@@ -35,7 +36,7 @@ public class TipoUnidadBO implements ITipoUnidadBO {
         if (nombre == null || nombre.isBlank()) {
             return null;
         }
-        for (TipoUnidad t : almacen.getTiposUnidad()) {
+        for (TipoUnidadEntidad t : obtenerTodos()) {
             if (t.getNombre().equalsIgnoreCase(nombre.trim())) {
                 return mapper.aDTO(t);
             }
@@ -43,14 +44,14 @@ public class TipoUnidadBO implements ITipoUnidadBO {
         return null;
     }
 
-    
+
      // regresa los tipos de unidad que aguantan el peso y el volumen. si las condiciones piden control de temperatura, solo regresa unidades refrigeradas y asíi.
-     
+
     @Override
     public List<TipoUnidadDTO> consultarCompatibles(double pesoTotal, double volumenTotal, String condiciones) {
         boolean requiereFrio = condiciones != null && condiciones.toLowerCase().contains("temperatura");
-        List<TipoUnidad> compatibles = new ArrayList<>();
-        for (TipoUnidad t : almacen.getTiposUnidad()) {
+        List<TipoUnidadEntidad> compatibles = new ArrayList<>();
+        for (TipoUnidadEntidad t : obtenerTodos()) {
             boolean capacidad = t.getCapacidadCarga() >= pesoTotal && t.getCapacidadVolumen() >= volumenTotal;
             boolean frio = !requiereFrio || (t.getCondicionEspecial() != null
                     && t.getCondicionEspecial().toLowerCase().contains("temperatura"));
@@ -59,6 +60,15 @@ public class TipoUnidadBO implements ITipoUnidadBO {
             }
         }
         return mapper.aDTOLista(compatibles);
+    }
+
+    private List<TipoUnidadEntidad> obtenerTodos() {
+        try {
+            return tipoUnidadDAO.obtenerTodos();
+        } catch (PersistenciaException ex) {
+            System.err.println("Error al encontrar Tipos de unidad: " + ex.getMessage());
+            throw new IllegalStateException("No se pudieron consultar los tipos de unidad", ex);
+        }
     }
 
 }

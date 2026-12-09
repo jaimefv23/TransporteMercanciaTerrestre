@@ -5,7 +5,7 @@
 package Mappers;
 
 import DTOS.TipoUnidadDTO;
-import Entidades.TipoUnidad;
+import Entidades.TipoUnidadEntidad;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,25 +15,25 @@ import java.util.List;
  */
 public class TipoUnidadMapper {
     
-    public TipoUnidadDTO aDTO(TipoUnidad tipoUnidad) {
+    public TipoUnidadDTO aDTO(TipoUnidadEntidad tipoUnidad) {
         if (tipoUnidad == null) {
             return null;
         }
-        return new TipoUnidadDTO(tipoUnidad.getIdTipoUnidad(), tipoUnidad.getNombre(), tipoUnidad.getCapacidadCarga(),
+        return new TipoUnidadDTO(ConvertidorId.aTexto(tipoUnidad.getId()), tipoUnidad.getNombre(), tipoUnidad.getCapacidadCarga(),
                 tipoUnidad.getCapacidadVolumen(), tipoUnidad.getTipoCaja(), tipoUnidad.getCondicionEspecial());
     }
 
-    public TipoUnidad aEntidad(TipoUnidadDTO dto) {
+    public TipoUnidadEntidad aEntidad(TipoUnidadDTO dto) {
         if (dto == null) {
             return null;
         }
-        return new TipoUnidad(dto.getIdTipoUnidad(), dto.getNombre(), dto.getCapacidadCarga(),
+        return new TipoUnidadEntidad(ConvertidorId.aObjectId(dto.getIdTipoUnidad()), dto.getNombre(), dto.getCapacidadCarga(),
                 dto.getCapacidadVolumen(), dto.getTipoCaja(), dto.getCondicionEspecial());
     }
 
-    public List<TipoUnidadDTO> aDTOLista(List<TipoUnidad> tiposUnidad) {
+    public List<TipoUnidadDTO> aDTOLista(List<TipoUnidadEntidad> tiposUnidad) {
         List<TipoUnidadDTO> lista = new ArrayList<>();
-        for (TipoUnidad t : tiposUnidad) {
+        for (TipoUnidadEntidad t : tiposUnidad) {
             lista.add(aDTO(t));
         }
         return lista;

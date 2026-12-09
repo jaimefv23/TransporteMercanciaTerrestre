@@ -4,15 +4,19 @@
  */
 package BOs;
 
-import Almacen.AlmacenTemporal;
 import DTOS.SolicitudTransporteDTO;
-import Entidades.Cliente;
-import Entidades.SolicitudTransporte;
+import Entidades.ClienteEntidad;
+import Entidades.SolicitudTransporteEntidad;
+import Excepciones.PersistenciaException;
+import Interfaces.IClienteDAO;
+import Interfaces.ISolicitudTransporteDAO;
+import Mappers.ConvertidorId;
 import Mappers.SolicitudTransporteMapper;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import org.bson.types.ObjectId;
 
 /**
  *
@@ -20,11 +24,13 @@ import java.util.UUID;
  */
 public class SolicitudTransporteBO implements ISolicitudTransporteBO {
 
-    private final AlmacenTemporal almacen;
+    private final ISolicitudTransporteDAO solicitudDAO;
+    private final IClienteDAO clienteDAO;
     private final SolicitudTransporteMapper mapper;
 
-    SolicitudTransporteBO() {
-        this.almacen = AlmacenTemporal.getInstancia();
+    SolicitudTransporteBO(ISolicitudTransporteDAO solicitudDAO, IClienteDAO clienteDAO) {
+        this.solicitudDAO = solicitudDAO;
+        this.clienteDAO = clienteDAO;
         this.mapper = new SolicitudTransporteMapper();
     }
 
@@ -38,45 +44,48 @@ public class SolicitudTransporteBO implements ISolicitudTransporteBO {
         if (solicitud == null) {
             throw new IllegalArgumentException("La solicitud no puede ser nula");
         }
-        SolicitudTransporte entidad = mapper.aEntidad(solicitud);
+        SolicitudTransporteEntidad entidad = mapper.aEntidad(solicitud);
         if (entidad.getFolio() == null || entidad.getFolio().isBlank()) {
             entidad.setFolio(generarFolio());
         }
-        
-        if (entidad.getCliente() != null) {
-            for (Cliente c : almacen.getClientes()) {
-                if (c.getIdCliente().equals(entidad.getCliente().getIdCliente())) {
-                    entidad.setCliente(c);
+        try {
+            if (entidad.getCliente() != null && entidad.getCliente().getId() != null) {
+                ClienteEntidad guardado = clienteDAO.obtenerPorId(entidad.getCliente().getId());
+                if (guardado != null) {
+                    entidad.setCliente(guardado);
                 }
             }
-        }
-        List<SolicitudTransporte> solicitudes = almacen.getSolicitudes();
-        for (int i = 0; i < solicitudes.size(); i++) {
-            SolicitudTransporte guardada = solicitudes.get(i);
-            if (guardada.getFolio().equals(entidad.getFolio())) {
+
+            SolicitudTransporteEntidad guardada = solicitudDAO.obtenerPorFolio(entidad.getFolio());
+            if (guardada != null) {
+                entidad.setId(guardada.getId());
                 entidad.setFechaRegistro(guardada.getFechaRegistro());
                 entidad.setPropuesta(guardada.getPropuesta());
-                solicitudes.set(i, entidad);
-                return mapper.aDTO(entidad);
+                solicitudDAO.actualizar(entidad);
+            } else {
+                entidad.setId(new ObjectId());
+                entidad.setFechaRegistro(LocalDate.now());
+                solicitudDAO.guardar(entidad);
             }
+        } catch (PersistenciaException ex) {
+            System.err.println("Error al guardar Solicitud: " + ex.getMessage());
+            throw new IllegalStateException("No se pudo guardar la solicitud", ex);
         }
-        entidad.setFechaRegistro(LocalDate.now());
-        solicitudes.add(entidad);
         return mapper.aDTO(entidad);
     }
 
     @Override
     public List<SolicitudTransporteDTO> consultarPorCliente(String idCliente) {
-        List<SolicitudTransporte> resultado = new ArrayList<>();
-        if (idCliente == null || idCliente.isBlank()) {
+        ObjectId id = ConvertidorId.aObjectId(idCliente);
+        if (id == null) {
             return new ArrayList<>();
         }
-        for (SolicitudTransporte s : almacen.getSolicitudes()) {
-            if (s.getCliente() != null && idCliente.equals(s.getCliente().getIdCliente())) {
-                resultado.add(s);
-            }
+        try {
+            return mapper.aDTOLista(solicitudDAO.obtenerPorCliente(id));
+        } catch (PersistenciaException ex) {
+            System.err.println("Error al encontrar Solicitudes: " + ex.getMessage());
+            throw new IllegalStateException("No se pudieron consultar las solicitudes del cliente", ex);
         }
-        return mapper.aDTOLista(resultado);
     }
 
 }

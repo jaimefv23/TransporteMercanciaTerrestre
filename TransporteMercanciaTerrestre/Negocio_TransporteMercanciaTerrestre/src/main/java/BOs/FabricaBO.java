@@ -20,26 +20,45 @@ import BOs.PropuestaOperativaBO;
 import BOs.SolicitudTransporteBO;
 import BOs.TipoUnidadBO;
 import BOs.UsuarioBO;
+import Conexion.Conexion;
+import Conexion.InicializadorDatos;
+import Daos.ClienteDAO;
+import Daos.OrdenTransporteDAO;
+import Daos.SolicitudTransporteDAO;
+import Daos.TipoUnidadDAO;
+import Daos.UsuarioDAO;
+import Excepciones.PersistenciaException;
+import Interfaces.IConexion;
 
 /**
  *
  * @author Jaime
  */
 public class FabricaBO {
-    
+    private static final IConexion conexion = new Conexion();
+
+    static {
+        try {
+            new InicializadorDatos(conexion).inicializarSiVacio();
+        } catch (PersistenciaException e) {
+
+            throw new IllegalStateException("No hay conexión: " + e.getMessage(), e);
+        }
+    }
+
     private FabricaBO() {
     }
 
     public static IUsuarioBO crearUsuarioBO() {
-        return new UsuarioBO();
+        return new UsuarioBO(new UsuarioDAO(conexion));
     }
 
     public static IClienteBO crearClienteBO() {
-        return new ClienteBO();
+        return new ClienteBO(new ClienteDAO(conexion), new SolicitudTransporteDAO(conexion));
     }
 
     public static ISolicitudTransporteBO crearSolicitudTransporteBO() {
-        return new SolicitudTransporteBO();
+        return new SolicitudTransporteBO(new SolicitudTransporteDAO(conexion), new ClienteDAO(conexion));
     }
 
     public static IMercanciaBO crearMercanciaBO() {
@@ -51,7 +70,7 @@ public class FabricaBO {
     }
 
     public static ITipoUnidadBO crearTipoUnidadBO() {
-        return new TipoUnidadBO();
+        return new TipoUnidadBO(new TipoUnidadDAO(conexion));
     }
 
     public static IPropuestaOperativaBO crearPropuestaOperativaBO() {
@@ -63,6 +82,6 @@ public class FabricaBO {
     }
 
     public static IOrdenTransporteBO crearOrdenTransporteBO() {
-        return new OrdenTransporteBO();
+        return new OrdenTransporteBO(new OrdenTransporteDAO(conexion), new SolicitudTransporteDAO(conexion));
     }
 }

@@ -4,9 +4,10 @@
  */
 package BOs;
 
-import Almacen.AlmacenTemporal;
 import DTOS.UsuarioDTO;
-import Entidades.Usuario;
+import Entidades.UsuarioEntidad;
+import Excepciones.PersistenciaException;
+import Interfaces.IUsuarioDAO;
 import Mappers.UsuarioMapper;
 
 /**
@@ -15,23 +16,27 @@ import Mappers.UsuarioMapper;
  */
 public class UsuarioBO implements IUsuarioBO {
     
-    private final AlmacenTemporal almacen;
+    private final IUsuarioDAO usuarioDAO;
     private final UsuarioMapper mapper;
 
-    UsuarioBO() {
-        this.almacen = AlmacenTemporal.getInstancia();
+    UsuarioBO(IUsuarioDAO usuarioDAO) {
+        this.usuarioDAO = usuarioDAO;
         this.mapper = new UsuarioMapper();
     }
 
     @Override
     public UsuarioDTO consultarPorNombre(String nomUsuario) {
-        if (nomUsuario == null || nomUsuario.isBlank()) {
-            return null;
-        }
-        for (Usuario u : almacen.getUsuarios()) {
-            if (u.getNombre().equalsIgnoreCase(nomUsuario.trim())) {
-                return mapper.aDTO(u);
+        try {
+            if (nomUsuario == null || nomUsuario.isBlank()) {
+                return null;
             }
+            for (UsuarioEntidad u : usuarioDAO.obtenerTodos()) {
+                if (u.getNombre().equalsIgnoreCase(nomUsuario.trim())) {
+                    return mapper.aDTO(u);
+                }
+            }
+        } catch (PersistenciaException ex) {
+            System.err.println("Error al encontrar Usuarios" + ex.getMessage());
         }
         return null;
     }

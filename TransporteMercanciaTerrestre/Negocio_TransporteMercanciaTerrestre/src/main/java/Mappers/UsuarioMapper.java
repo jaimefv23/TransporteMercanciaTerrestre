@@ -5,7 +5,7 @@
 package Mappers;
 
 import DTOS.UsuarioDTO;
-import Entidades.Usuario;
+import Entidades.UsuarioEntidad;
 
 /**
  *
@@ -13,17 +13,17 @@ import Entidades.Usuario;
  */
 public class UsuarioMapper {
     
-    public UsuarioDTO aDTO(Usuario usuario) {
+    public UsuarioDTO aDTO(UsuarioEntidad usuario) {
         if (usuario == null) {
             return null;
         }
-        return new UsuarioDTO(usuario.getIdUsuario(), usuario.getNombre(), usuario.getContrasenia());
+        return new UsuarioDTO(ConvertidorId.aTexto(usuario.getId()), usuario.getNombre(), usuario.getContrasenia());
     }
 
-    public Usuario aEntidad(UsuarioDTO dto) {
+    public UsuarioEntidad aEntidad(UsuarioDTO dto) {
         if (dto == null) {
             return null;
         }
-        return new Usuario(dto.getIdUsuario(), dto.getNombre(), dto.getContrasenia());
+        return new UsuarioEntidad(ConvertidorId.aObjectId(dto.getIdUsuario()), dto.getNombre(), dto.getContrasenia());
     }
 }

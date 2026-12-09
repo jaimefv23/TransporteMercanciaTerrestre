@@ -5,7 +5,7 @@
 package Mappers;
 
 import DTOS.PuntoTrasladoDTO;
-import Entidades.PuntoTraslado;
+import Entidades.PuntoTrasladoEntidad;
 
 /**
  *
@@ -13,12 +13,12 @@ import Entidades.PuntoTraslado;
  */
 public class PuntoTrasladoMapper {
     
-     public PuntoTrasladoDTO aDTO(PuntoTraslado punto) {
+     public PuntoTrasladoDTO aDTO(PuntoTrasladoEntidad punto) {
         if (punto == null) {
             return null;
         }
         PuntoTrasladoDTO dto = new PuntoTrasladoDTO();
-        dto.setIdPuntoTraslado(punto.getIdPuntoTraslado());
+        dto.setIdPuntoTraslado(ConvertidorId.aTexto(punto.getId()));
         dto.setCalle(punto.getCalle());
         dto.setNumero(punto.getNumero());
         dto.setColonia(punto.getColonia());
@@ -32,11 +32,11 @@ public class PuntoTrasladoMapper {
         return dto;
     }
 
-    public PuntoTraslado aEntidad(PuntoTrasladoDTO dto) {
+    public PuntoTrasladoEntidad aEntidad(PuntoTrasladoDTO dto) {
         if (dto == null) {
             return null;
         }
-        return new PuntoTraslado(dto.getIdPuntoTraslado(), dto.getCalle(), dto.getNumero(), dto.getColonia(),
+        return new PuntoTrasladoEntidad(ConvertidorId.aObjectId(dto.getIdPuntoTraslado()), dto.getCalle(), dto.getNumero(), dto.getColonia(),
                 dto.getCodigoPostal(), dto.getCiudad(), dto.getEstado(), dto.getInfoAdicional(),
                 dto.getNomContacto(), dto.getTelContacto(), dto.getVentanaHoraria());
     }

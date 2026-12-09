@@ -6,8 +6,8 @@ package Mappers;
 
 import DTOS.MercanciaDTO;
 import DTOS.SolicitudTransporteDTO;
-import Entidades.Mercancia;
-import Entidades.SolicitudTransporte;
+import Entidades.MercanciaEntidad;
+import Entidades.SolicitudTransporteEntidad;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,7 +21,7 @@ public class SolicitudTransporteMapper {
     private final PuntoTrasladoMapper puntoMapper = new PuntoTrasladoMapper();
     private final MercanciaMapper mercanciaMapper = new MercanciaMapper();
 
-    public SolicitudTransporteDTO aDTO(SolicitudTransporte solicitudTransporte) {
+    public SolicitudTransporteDTO aDTO(SolicitudTransporteEntidad solicitudTransporte) {
         if (solicitudTransporte == null) {
             return null;
         }
@@ -37,18 +37,18 @@ public class SolicitudTransporteMapper {
         dto.setOrigen(puntoMapper.aDTO(solicitudTransporte.getOrigen()));
         dto.setDestino(puntoMapper.aDTO(solicitudTransporte.getDestino()));
         List<MercanciaDTO> mercancias = new ArrayList<>();
-        for (Mercancia m : solicitudTransporte.getMercancias()) {
+        for (MercanciaEntidad m : solicitudTransporte.getMercancias()) {
             mercancias.add(mercanciaMapper.aDTO(m));
         }
         dto.setMercancias(mercancias);
         return dto;
     }
 
-    public SolicitudTransporte aEntidad(SolicitudTransporteDTO dto) {
+    public SolicitudTransporteEntidad aEntidad(SolicitudTransporteDTO dto) {
         if (dto == null) {
             return null;
         }
-        SolicitudTransporte solicitud = new SolicitudTransporte();
+        SolicitudTransporteEntidad solicitud = new SolicitudTransporteEntidad();
         solicitud.setFolio(dto.getFolio());
         solicitud.setFechaCarga(dto.getFechaCarga());
         solicitud.setFechaEntrega(dto.getFechaEntrega());
@@ -67,9 +67,9 @@ public class SolicitudTransporteMapper {
         return solicitud;
     }
 
-    public List<SolicitudTransporteDTO> aDTOLista(List<SolicitudTransporte> solicitudes) {
+    public List<SolicitudTransporteDTO> aDTOLista(List<SolicitudTransporteEntidad> solicitudes) {
         List<SolicitudTransporteDTO> lista = new ArrayList<>();
-        for (SolicitudTransporte s : solicitudes) {
+        for (SolicitudTransporteEntidad s : solicitudes) {
             lista.add(aDTO(s));
         }
         return lista;

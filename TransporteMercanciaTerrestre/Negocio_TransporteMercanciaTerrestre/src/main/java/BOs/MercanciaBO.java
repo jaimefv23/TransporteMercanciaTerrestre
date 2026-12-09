@@ -4,11 +4,10 @@
  */
 package BOs;
 
-import Almacen.AlmacenTemporal;
 import DTOS.MercanciaDTO;
-import Entidades.Mercancia;
+import Entidades.MercanciaEntidad;
 import Mappers.MercanciaMapper;
-import java.util.UUID;
+import org.bson.types.ObjectId;
 
 /**
  *
@@ -27,7 +26,7 @@ public class MercanciaBO implements IMercanciaBO {
         if (mercancia == null) {
             throw new IllegalArgumentException("La mercancía no puede ser nula");
         }
-        Mercancia entidad = mapper.aEntidad(mercancia);
+        MercanciaEntidad entidad = mapper.aEntidad(mercancia);
         if (entidad.getNombre() == null || entidad.getNombre().isBlank()) {
             throw new IllegalArgumentException("El concepto de la mercancía es obligatorio");
         }
@@ -40,8 +39,8 @@ public class MercanciaBO implements IMercanciaBO {
         if (entidad.getLargo() <= 0 || entidad.getAncho() <= 0 || entidad.getAlto() <= 0) {
             throw new IllegalArgumentException("Las dimensiones deben ser mayores a cero");
         }
-        if (entidad.getIdMercancia() == null || entidad.getIdMercancia().isBlank()) {
-            entidad.setIdMercancia("MER-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase());
+        if (entidad.getId() == null) {
+            entidad.setId(new ObjectId());
         }
         if (entidad.getCondicionesEsp() == null || entidad.getCondicionesEsp().isBlank()) {
             entidad.setCondicionesEsp("Ninguna");

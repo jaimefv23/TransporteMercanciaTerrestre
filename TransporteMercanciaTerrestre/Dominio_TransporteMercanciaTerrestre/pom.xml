@@ -6,7 +6,7 @@
     <artifactId>Dominio_TransporteMercanciaTerrestre</artifactId>
     <packaging>jar</packaging>
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>23</maven.compiler.release>
         <exec.mainClass>com.mycompany.dominio_transportemercanciaterrestre.Dominio_TransporteMercanciaTerrestre</exec.mainClass>
     </properties>
 </project>

@@ -5,7 +5,7 @@
 package Mappers;
 
 import DTOS.ClienteDTO;
-import Entidades.Cliente;
+import Entidades.ClienteEntidad;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,23 +15,23 @@ import java.util.List;
  */
 public class ClienteMapper {
     
-    public ClienteDTO aDTO(Cliente cliente) {
+    public ClienteDTO aDTO(ClienteEntidad cliente) {
         if (cliente == null) {
             return null;
         }
-        return new ClienteDTO(cliente.getIdCliente(), cliente.getNombre(), cliente.getCorreo(), cliente.getRfc(), cliente.getTelefono());
+        return new ClienteDTO(ConvertidorId.aTexto(cliente.getId()), cliente.getNombre(), cliente.getCorreo(), cliente.getRfc(), cliente.getTelefono());
     }
 
-    public Cliente aEntidad(ClienteDTO dto) {
+    public ClienteEntidad aEntidad(ClienteDTO dto) {
         if (dto == null) {
             return null;
         }
-        return new Cliente(dto.getIdCliente(), dto.getNombre(), dto.getCorreo(), dto.getRFC(), dto.getTelefono());
+        return new ClienteEntidad(ConvertidorId.aObjectId(dto.getIdCliente()), dto.getNombre(), dto.getCorreo(), dto.getRFC(), dto.getTelefono());
     }
 
-    public List<ClienteDTO> aDTOLista(List<Cliente> clientes) {
+    public List<ClienteDTO> aDTOLista(List<ClienteEntidad> clientes) {
         List<ClienteDTO> lista = new ArrayList<>();
-        for (Cliente c : clientes) {
+        for (ClienteEntidad c : clientes) {
             lista.add(aDTO(c));
         }
         return lista;

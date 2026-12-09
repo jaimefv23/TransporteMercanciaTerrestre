@@ -13,17 +13,17 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>almacentemporal_equipo</artifactId>
+            <artifactId>Dominio_TransporteMercanciaTerrestre</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>Dominio_TransporteMercanciaTerrestre</artifactId>
+            <artifactId>Persistencia_TransporteMercanciaTerrestre</artifactId>
             <version>${project.version}</version>
         </dependency>
     </dependencies>
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>23</maven.compiler.release>
         <exec.mainClass>com.mycompany.negocio_transportemercanciaterrestre.Negocio_TransporteMercanciaTerrestre</exec.mainClass>
     </properties>
 </project>

@@ -4,25 +4,29 @@
  */
 package BOs;
 
-import Almacen.AlmacenTemporal;
 import DTOS.OrdenTransporteDTO;
-import Entidades.OrdenTransporte;
-import Entidades.SolicitudTransporte;
+import Entidades.OrdenTransporteEntidad;
+import Entidades.SolicitudTransporteEntidad;
+import Excepciones.PersistenciaException;
+import Interfaces.IOrdenTransporteDAO;
+import Interfaces.ISolicitudTransporteDAO;
 import Mappers.OrdenTransporteMapper;
-import java.util.List;
 import java.util.UUID;
+import org.bson.types.ObjectId;
 
 /**
  *
  * @author xRaid
  */
 public class OrdenTransporteBO implements IOrdenTransporteBO {
- 
-   private final AlmacenTemporal almacen;
+
+    private final IOrdenTransporteDAO ordenDAO;
+    private final ISolicitudTransporteDAO solicitudDAO;
     private final OrdenTransporteMapper mapper;
 
-    OrdenTransporteBO() {
-        this.almacen = AlmacenTemporal.getInstancia();
+    OrdenTransporteBO(IOrdenTransporteDAO ordenDAO, ISolicitudTransporteDAO solicitudDAO) {
+        this.ordenDAO = ordenDAO;
+        this.solicitudDAO = solicitudDAO;
         this.mapper = new OrdenTransporteMapper();
     }
 
@@ -36,29 +40,34 @@ public class OrdenTransporteBO implements IOrdenTransporteBO {
         if (orden == null) {
             throw new IllegalArgumentException("La orden no puede ser nula");
         }
-        OrdenTransporte entidad = mapper.aEntidad(orden);
+        OrdenTransporteEntidad entidad = mapper.aEntidad(orden);
         if (entidad.getFolio() == null || entidad.getFolio().isBlank()) {
             entidad.setFolio(generarFolio());
         }
-        // la orden "OT-XXXX" atiende a la solicitud "SOL-XXXX"
-        if (entidad.getIdOrdenTransporte() != null) {
-            String folioSolicitud = entidad.getIdOrdenTransporte().replace("OT-", "SOL-");
-            for (SolicitudTransporte s : almacen.getSolicitudes()) {
-                if (folioSolicitud.equals(s.getFolio())) {
-                    entidad.setSolicitud(s);
+        try {
+            // la orden "OT-XXXX" atiende a la solicitud "SOL-XXXX"
+            String idOrden = orden.getIdOrdenTransporte();
+            if (idOrden != null && idOrden.startsWith("OT-")) {
+                String folioSolicitud = idOrden.replace("OT-", "SOL-");
+                SolicitudTransporteEntidad solicitud = solicitudDAO.obtenerPorFolio(folioSolicitud);
+                if (solicitud != null) {
+                    entidad.setSolicitud(solicitud);
                 }
             }
-        }
-        
-        List<OrdenTransporte> ordenes = almacen.getOrdenes();
-        for (int i = 0; i < ordenes.size(); i++) {
-            if (ordenes.get(i).getFolio().equals(entidad.getFolio())) {
-                entidad.setCotizacion(ordenes.get(i).getCotizacion());
-                ordenes.set(i, entidad);
-                return mapper.aDTO(entidad);
+
+            OrdenTransporteEntidad guardada = ordenDAO.obtenerPorFolio(entidad.getFolio());
+            if (guardada != null) {
+                entidad.setId(guardada.getId());
+                entidad.setCotizacion(guardada.getCotizacion());
+                ordenDAO.actualizar(entidad);
+            } else {
+                entidad.setId(new ObjectId());
+                ordenDAO.guardar(entidad);
             }
+        } catch (PersistenciaException ex) {
+            System.err.println("Error al guardar Orden: " + ex.getMessage());
+            throw new IllegalStateException("No se pudo guardar la orden de transporte", ex);
         }
-        ordenes.add(entidad);
         return mapper.aDTO(entidad);
     }
 }

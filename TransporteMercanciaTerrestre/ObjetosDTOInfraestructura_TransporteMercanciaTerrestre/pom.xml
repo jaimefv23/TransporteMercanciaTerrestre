@@ -6,7 +6,7 @@
     <artifactId>ObjetosDTOInfraestructura_TransporteMercanciaTerrestre</artifactId>
     <packaging>jar</packaging>
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>23</maven.compiler.release>
         <exec.mainClass>com.mycompany.objetosdtoinfraestructura_transportemercanciaterrestre.ObjetosDTOInfraestructura_TransporteMercanciaTerrestre</exec.mainClass>
     </properties>
 </project>

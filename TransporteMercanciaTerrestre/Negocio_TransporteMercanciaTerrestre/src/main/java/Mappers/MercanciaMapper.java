@@ -5,7 +5,7 @@
 package Mappers;
 
 import DTOS.MercanciaDTO;
-import Entidades.Mercancia;
+import Entidades.MercanciaEntidad;
 
 /**
  *
@@ -13,12 +13,12 @@ import Entidades.Mercancia;
  */
 public class MercanciaMapper {
     
-    public MercanciaDTO aDTO(Mercancia mercancia) {
+    public MercanciaDTO aDTO(MercanciaEntidad mercancia) {
         if (mercancia == null) {
             return null;
         }
         MercanciaDTO dto = new MercanciaDTO();
-        dto.setIdMercancia(mercancia.getIdMercancia());
+        dto.setIdMercancia(ConvertidorId.aTexto(mercancia.getId()));
         dto.setNombre(mercancia.getNombre());
         dto.setCantidad(mercancia.getCantidad());
         dto.setTipoEmpaque(mercancia.getTipoEmpaque());
@@ -31,11 +31,11 @@ public class MercanciaMapper {
         return dto;
     }
 
-    public Mercancia aEntidad(MercanciaDTO dto) {
+    public MercanciaEntidad aEntidad(MercanciaDTO dto) {
         if (dto == null) {
             return null;
         }
-        return new Mercancia(dto.getIdMercancia(), dto.getNombre(), dto.getCantidad(), dto.getTipoEmpaque(),
+        return new MercanciaEntidad(ConvertidorId.aObjectId(dto.getIdMercancia()), dto.getNombre(), dto.getCantidad(), dto.getTipoEmpaque(),
                 dto.getPeso(), dto.getLargo(), dto.getAncho(), dto.getAlto(),
                 dto.getInfoAdicional(), dto.getCondicionesEsp());
     }
