@@ -50,4 +50,41 @@ public class AsignacionOrdenBO implements IAsignacionOrdenBO {
         }
         return mapper.aDTO(almacen.agregarAsignacion(entidad));
     }
+    
+    // CU-03: la asignación de la orden con ese folio
+    @Override
+    public AsignacionOrdenDTO consultarPorFolio(String folio) {
+        for (AsignacionOrden a : almacen.getAsignaciones()) {
+            if (a.getOrden() != null && a.getOrden().getFolio().equals(folio)) {
+                // ADAPTADOR: Entidad -> DTO
+                return mapper.aDTO(a);
+            }
+        }
+        return null;
+    }
+
+    // CU-03: cambia la unidad/operador de la asignación guardada por los del almacén
+    @Override
+    public AsignacionOrdenDTO actualizar(AsignacionOrdenDTO asignacion) {
+        if (asignacion == null) {
+            throw new IllegalArgumentException("La asignación no puede ser nula");
+        }
+        for (AsignacionOrden existente : almacen.getAsignaciones()) {
+            if (existente.getIdAsignacion().equals(asignacion.getIdAsignacion())) {
+                for (Unidad u : almacen.getUnidades()) {
+                    if (u.getIdUnidad().equals(asignacion.getUnidad().getIdUnidad())) {
+                        existente.setUnidad(u);
+                    }
+                }
+                for (Operador op : almacen.getOperadores()) {
+                    if (op.getIdOperador().equals(asignacion.getOperador().getIdOperador())) {
+                        existente.setOperador(op);
+                    }
+                }
+                
+                return mapper.aDTO(existente);
+            }
+        }
+        throw new IllegalArgumentException("No existe la asignación " + asignacion.getIdAsignacion());
+    }
 }

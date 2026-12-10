@@ -13,4 +13,9 @@ import DTOS.AsignacionOrdenDTO;
 public interface IAsignacionOrdenBO {
     
     public abstract AsignacionOrdenDTO guardar(AsignacionOrdenDTO asignacion);
+    
+    // CU-03
+    public abstract AsignacionOrdenDTO consultarPorFolio(String folio);
+
+    public abstract AsignacionOrdenDTO actualizar(AsignacionOrdenDTO asignacion);
 }

@@ -13,7 +13,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+import Entidades.CambioAsignacion;
+import Entidades.RegistroSalida;
 
 /**
  *
@@ -34,6 +35,10 @@ public class AlmacenTemporal {
     private final List<Operador> operadores = new ArrayList<>();
     private final List<AsignacionOrden> asignaciones = new ArrayList<>();
     private int contadorAsignaciones = 0;
+    
+    // CU-03
+    private final List<RegistroSalida> registrosSalida = new ArrayList<>();
+    private final List<CambioAsignacion> cambiosAsignacion = new ArrayList<>();
     
     private AlmacenTemporal() {
         cargarDatosDePrueba();
@@ -85,6 +90,27 @@ public class AlmacenTemporal {
         asignaciones.add(asignacion);
         return asignacion;
     }
+    
+    public List<RegistroSalida> getRegistrosSalida() {
+        return registrosSalida;
+    }
+
+    public List<CambioAsignacion> getCambiosAsignacion() {
+        return cambiosAsignacion;
+    }
+
+    // CU-03: el almacen tambien le da el id al registro de salida y al cambio
+    public synchronized RegistroSalida agregarRegistroSalida(RegistroSalida registro) {
+        registro.setIdRegistroSalida(String.format("RS-%04d", registrosSalida.size() + 1));
+        registrosSalida.add(registro);
+        return registro;
+    }
+
+    public synchronized CambioAsignacion agregarCambioAsignacion(CambioAsignacion cambio) {
+        cambio.setIdCambio(String.format("CA-%04d", cambiosAsignacion.size() + 1));
+        cambiosAsignacion.add(cambio);
+        return cambio;
+    }
 
     private void cargarDatosDePrueba() {
         usuarios.add(new Usuario("USR-001", "Coordinador", "1234"));
@@ -116,6 +142,7 @@ public class AlmacenTemporal {
         previa.getMercancias().add(new Mercancia("MER-0001", "Pasteles", 20, "Cajas", 1.5, 0.4, 0.4, 0.3, "N/A", "Frágil"));
         solicitudes.add(previa);
         cargarDatosCU02(alejandro);
+        cargarDatosCU03();
     }
     
     private void cargarDatosCU02(Cliente alejandro) {
@@ -152,6 +179,47 @@ public class AlmacenTemporal {
         operadores.add(new Operador("OPE-004", "Karla María Reyes Arellanes", "3 Años", 1031, salida));
         operadores.add(new Operador("OPE-005", "Luis Antonio García García", "4 Meses", 105, salida.plusDays(3)));
         operadores.add(new Operador("OPE-006", "Víctor Manuel Ortega García", "8 Meses", 218, salida.minusDays(1)));
+    }
+    
+    // órdenes que ya pasaron por el CU-02 (ASIGNADA, con su unidad y operador)
+    private void cargarDatosCU03() {
+        TipoUnidad refrigerado = tiposUnidad.get(0);
+        TipoUnidad torton = tiposUnidad.get(1);
+        TipoUnidad cajaSeca = tiposUnidad.get(2);
+
+        // misma fecha de salida que las órdenes del CU-02
+        LocalDate salida = LocalDate.now().plusDays(3);
+
+        // libres para esa fecha, para poder hacer el cambio de operador/unidad
+        unidades.add(new Unidad("UNI-A4", "Vehículo A4", torton, salida));
+        operadores.add(new Operador("OPE-007", "Diego Reyes Soto", "5 Años", 1420, salida));
+        operadores.add(new Operador("OPE-008", "Martha Elena López Ruiz", "2 Años", 530, salida));
+
+        asignacionPrueba(ordenPrueba("OT-0201", "ORD-0201", "Alejandro Efraín Ibarra Armenta", "Parque Industrial Obregón",
+                "CEDIS Hermosillo", "PC's", torton, salida, 26558.20, "Ruta A", "4.5 Hrs", true), "UNI-A1", "OPE-004");
+        asignacionPrueba(ordenPrueba("OT-0202", "ORD-0202", "Pablo", "Cd. Obregón", "Navojoa",
+                "Cajas de repuestos", cajaSeca, salida, 18900.00, "Ruta B", "1.5 Hrs", false), "UNI-C1", "OPE-001");
+        asignacionPrueba(ordenPrueba("OT-0203", "ORD-0203", "Diego", "Cd. Obregón", "Guaymas",
+                "Alimentos", refrigerado, salida, 21300.00, "Ruta A", "2 Hrs", true), "UNI-R1", "OPE-007");
+    }
+
+    private void asignacionPrueba(OrdenTransporte orden, String idUnidad, String idOperador) {
+        orden.setEstado("ASIGNADA");
+        ordenes.add(orden);
+        AsignacionOrden asignacion = new AsignacionOrden();
+        asignacion.setOrden(orden);
+        asignacion.setFechaAsignacion(LocalDate.now().minusDays(1));
+        for (Unidad u : unidades) {
+            if (u.getIdUnidad().equals(idUnidad)) {
+                asignacion.setUnidad(u);
+            }
+        }
+        for (Operador op : operadores) {
+            if (op.getIdOperador().equals(idOperador)) {
+                asignacion.setOperador(op);
+            }
+        }
+        agregarAsignacion(asignacion);
     }
 
     private OrdenTransporte ordenPrueba(String id, String folio, String cliente, String origen, String destino, String mercancia,

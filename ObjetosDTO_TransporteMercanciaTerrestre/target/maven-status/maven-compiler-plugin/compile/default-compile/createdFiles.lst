@@ -2,6 +2,7 @@ DTOS\UnidadDTO.class
 DTOS\OperadorDTO.class
 DTOS\CotizacionDTO.class
 DTOS\EvaluacionTrasladoDTO.class
+DTOS\CambioAsignacionDTO.class
 DTOS\RutaDTO.class
 DTOS\ClienteDTO.class
 DTOS\UsuarioDTO.class
@@ -14,4 +15,5 @@ DTOS\OrdenTransporteDTO.class
 DTOS\MercanciaDTO.class
 DTOS\SolicitudTransporteDTO.class
 DTOS\PropuestaOperativaDTO.class
+DTOS\RegistroSalidaDTO.class
 DTOS\PuntoTrasladoDTO.class

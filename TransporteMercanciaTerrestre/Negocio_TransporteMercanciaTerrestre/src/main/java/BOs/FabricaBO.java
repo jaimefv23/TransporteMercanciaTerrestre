@@ -78,4 +78,13 @@ public class FabricaBO {
     public static IAsignacionOrdenBO crearAsignacionOrdenBO() {
         return new AsignacionOrdenBO();
     }
+    
+    // CU-03
+    public static IRegistroSalidaBO crearRegistroSalidaBO() {
+        return new RegistroSalidaBO();
+    }
+
+    public static ICambioAsignacionBO crearCambioAsignacionBO() {
+        return new CambioAsignacionBO();
+    }
 }
