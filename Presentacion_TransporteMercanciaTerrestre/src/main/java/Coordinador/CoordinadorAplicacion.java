@@ -26,7 +26,7 @@ import Pantallas.PantallaEvaluacionSolicitud;
 import Pantallas.PantallaInicioSesion;
 import Pantallas.PantallaMenuClientes;
 import Pantallas.PantallaMotivoCancelacion;
-import Pantallas.PantallaOrdenAprobadaParaFlota;
+import Pantallas.PantallaOrdenAsignada;
 import Pantallas.PantallaOrdenGenerada;
 import Pantallas.PantallaOrdenesPendientes;
 import Pantallas.PantallaRegistrarCliente;
@@ -233,7 +233,7 @@ public class CoordinadorAplicacion {
         mostrar(new PantallaAsignarOperador(controlParaVistas, asignacion, operadores));
     }
 
-    public void mostrarOrdenAprobadaParaFlota(AsignacionOrdenDTO asignacion) {
-        mostrar(new PantallaOrdenAprobadaParaFlota(controlParaVistas, asignacion));
+    public void mostrarOrdenAsignada(AsignacionOrdenDTO asignacion) {
+        mostrar(new PantallaOrdenAsignada(controlParaVistas, asignacion));
     }
 }

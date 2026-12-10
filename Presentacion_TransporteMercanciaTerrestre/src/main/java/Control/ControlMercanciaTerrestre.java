@@ -1,4 +1,4 @@
-package Control;
+    package Control;
 
 import Coordinador.CoordinadorAplicacion;
 import Validaciones.ValidadorPresentacion;

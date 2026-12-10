@@ -19,7 +19,7 @@ import java.util.Locale;
  *
  * @author Jaime
  */
-public class PantallaOrdenAprobadaParaFlota extends JFrame {
+public class PantallaOrdenAsignada extends JFrame {
 
     private ControlMercanciaTerrestre control;
     private AsignacionOrdenDTO asignacion;
@@ -35,7 +35,7 @@ public class PantallaOrdenAprobadaParaFlota extends JFrame {
     private final DecimalFormat df = new DecimalFormat("$#,##0.00", new DecimalFormatSymbols(Locale.US));
     private final DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    public PantallaOrdenAprobadaParaFlota(ControlMercanciaTerrestre control, AsignacionOrdenDTO asignacion) {
+    public PantallaOrdenAsignada(ControlMercanciaTerrestre control, AsignacionOrdenDTO asignacion) {
         this.control = control;
         this.asignacion = asignacion;
         initComponents();
@@ -43,7 +43,7 @@ public class PantallaOrdenAprobadaParaFlota extends JFrame {
     }
 
     private void initComponents() {
-        setTitle("Orden Aprobada Para Flota");
+        setTitle("Orden Asignada");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(940, 760);
         setResizable(false);

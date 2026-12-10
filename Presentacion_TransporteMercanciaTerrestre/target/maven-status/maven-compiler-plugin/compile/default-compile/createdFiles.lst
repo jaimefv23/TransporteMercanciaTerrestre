@@ -21,7 +21,6 @@ Pantallas\PantallaEditarCliente$2.class
 Arranque\Iniciar.class
 Pantallas\PantallaAceptacionRegistrada.class
 Pantallas\PantallaOrdenesPendientes$4.class
-Pantallas\PantallaOrdenAprobadaParaFlota$2.class
 Pantallas\PantallaEstimacionRuta$4.class
 Pantallas\PantallaRegistroSolicitudMercancia$9.class
 Pantallas\PantallaMenuClientes$1.class
@@ -44,6 +43,7 @@ Pantallas\PantallaRegistroSolicitudFechas$3.class
 Pantallas\PantallaRegistroSolicitudMercancia$PrefixedDocumentFilter.class
 Pantallas\PantallaAsignarOperador$1.class
 Pantallas\PantallaSolicitarModificacion$4.class
+Pantallas\PantallaOrdenAsignada.class
 Pantallas\PantallaDecisionCliente$4.class
 Pantallas\PantallaDetalleCliente$2.class
 Pantallas\PantallaEditarCliente.class
@@ -59,6 +59,7 @@ Pantallas\PantallaRegistrarCliente$4.class
 Pantallas\PantallaDecisionCliente$3.class
 Pantallas\PantallaDetalleCliente$1.class
 Pantallas\PantallaRegistroSolicitudMercancia$7.class
+Pantallas\PantallaOrdenAsignada$2.class
 Pantallas\PantallaEvaluacionSolicitud.class
 Coordinador\CoordinadorAplicacion$1.class
 Pantallas\PantallaEvaluacionSolicitud$5.class
@@ -81,7 +82,6 @@ Pantallas\TarjetaDisponibilidad.class
 Pantallas\PantallaEditarCliente$1.class
 Pantallas\PantallaSeleccionUnidad$1.class
 Arranque\Iniciar$1.class
-Pantallas\PantallaOrdenAprobadaParaFlota.class
 Pantallas\PantallaEditarSolicitudMercancia$3.class
 Pantallas\PantallaRegistroSolicitudMercancia$5.class
 Pantallas\PantallaAsignarVehiculo$1.class
@@ -91,7 +91,6 @@ Pantallas\PantallaMenuClientes.class
 Pantallas\PantallaRegistroSolicitudFechas$5.class
 Pantallas\PantallaSeleccionUnidad$7.class
 Pantallas\TarjetaDisponibilidad$GridTarjetas.class
-Pantallas\PantallaOrdenAprobadaParaFlota$1.class
 Pantallas\PantallaRegistroSolicitudFechas$2.class
 Pantallas\PantallaRegistroSolicitudMercancia$2.class
 Pantallas\PantallaRevisarCotizacion.class
@@ -103,6 +102,7 @@ Pantallas\PantallaDetalleCliente$6.class
 Pantallas\PantallaOrdenGenerada$2.class
 Pantallas\PantallaRegistrarCliente$2.class
 Pantallas\PantallaInicioSesion$1.class
+Pantallas\PantallaOrdenAsignada$1.class
 Pantallas\PantallaMotivoCancelacion$2.class
 Pantallas\PantallaAsignarOperador$2.class
 Pantallas\PantallaOrdenesPendientes$3.class
