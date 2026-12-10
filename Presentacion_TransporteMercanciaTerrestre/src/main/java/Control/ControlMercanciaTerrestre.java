@@ -630,7 +630,7 @@ public class ControlMercanciaTerrestre {
             asignacionActual = gestionAsignacion.asignarOperador(asignacionActual, operador);
             OrdenTransporteDTO ordenAsignada = gestionAsignacion.finalizarAsignacion(asignacionActual);
             asignacionActual.setOrden(ordenAsignada);
-            coordinador.mostrarOrdenAprobadaParaFlota(asignacionActual);
+            coordinador.mostrarOrdenAsignada(asignacionActual);
             ordenPorAsignar = null;
         } catch (IllegalArgumentException e) {
             coordinador.mostrarError(e.getMessage());
