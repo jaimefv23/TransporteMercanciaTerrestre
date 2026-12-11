@@ -13,6 +13,13 @@ import DTOS.SolicitudTransporteDTO;
 import DTOS.TipoUnidadDTO;
 import DTOS.UnidadDTO;
 import DTOS.UsuarioDTO;
+import DTOS.CambioAsignacionDTO;
+import DTOS.RegistroSalidaDTO;
+import Pantallas.CU03.PantallaCambioAsignacion;
+import Pantallas.CU03.PantallaConfirmacionSalida;
+import Pantallas.CU03.PantallaOrdenesListas;
+import Pantallas.CU03.PantallaVerificacion;
+import Pantallas.CU03.PantallaVerificacionActualizada;
 import Pantallas.PantallaAceptacionRegistrada;
 import Pantallas.PantallaAsignarOperador;
 import Pantallas.PantallaAsignarVehiculo;
@@ -235,5 +242,26 @@ public class CoordinadorAplicacion {
 
     public void mostrarOrdenAprobadaParaFlota(AsignacionOrdenDTO asignacion) {
         mostrar(new PantallaOrdenAprobadaParaFlota(controlParaVistas, asignacion));
+    }
+    
+    // CU-03 Registrar Salida
+    public void mostrarOrdenesListas(List<OrdenTransporteDTO> ordenes) {
+        mostrar(new PantallaOrdenesListas(controlParaVistas, ordenes));
+    }
+
+    public void mostrarVerificacion(AsignacionOrdenDTO asignacion, List<CambioAsignacionDTO> historial) {
+        mostrar(new PantallaVerificacion(controlParaVistas, asignacion, historial));
+    }
+
+    public void mostrarCambioAsignacion(AsignacionOrdenDTO asignacion, List<OperadorDTO> operadores, List<UnidadDTO> unidades) {
+        mostrar(new PantallaCambioAsignacion(controlParaVistas, asignacion, operadores, unidades));
+    }
+
+    public void mostrarVerificacionActualizada(AsignacionOrdenDTO asignacion, List<CambioAsignacionDTO> historial) {
+        mostrar(new PantallaVerificacionActualizada(controlParaVistas, asignacion, historial));
+    }
+
+    public void mostrarConfirmacionSalida(RegistroSalidaDTO registro) {
+        mostrar(new PantallaConfirmacionSalida(controlParaVistas, registro));
     }
 }

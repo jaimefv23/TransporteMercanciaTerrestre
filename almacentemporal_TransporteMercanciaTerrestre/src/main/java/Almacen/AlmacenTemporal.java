@@ -192,6 +192,9 @@ public class AlmacenTemporal {
 
         // libres para esa fecha, para poder hacer el cambio de operador/unidad
         unidades.add(new Unidad("UNI-A4", "Vehículo A4", torton, salida));
+        unidades.add(new Unidad("UNI-C3", "Vehículo C3", cajaSeca, salida));
+        unidades.add(new Unidad("UNI-C4", "Vehículo C4", cajaSeca, salida));
+        unidades.add(new Unidad("UNI-R4", "Vehículo R4", refrigerado, salida));
         operadores.add(new Operador("OPE-007", "Diego Reyes Soto", "5 Años", 1420, salida));
         operadores.add(new Operador("OPE-008", "Martha Elena López Ruiz", "2 Años", 530, salida));
 

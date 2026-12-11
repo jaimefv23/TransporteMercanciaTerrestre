@@ -5,6 +5,10 @@ import Validaciones.ValidadorPresentacion;
 import DTOS.*;
 import Implementaciones.SubsistemaGestionAsignacion;
 import Interfaces.ISubsistemaGestionAsignacion;
+
+import implementaciones.SubsistemaGestionSalida;
+import interfaces.ISubsistemaGestionSalida;
+
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
@@ -29,6 +33,9 @@ public class ControlMercanciaTerrestre {
     // CU-02 
     private final ISubsistemaGestionAsignacion gestionAsignacion = new SubsistemaGestionAsignacion();
     
+    // CU-03 
+    private final ISubsistemaGestionSalida gestionSalida = new SubsistemaGestionSalida();
+    
     private UsuarioDTO usuarioActual;
     private ClienteDTO clienteSeleccionado;
     private SolicitudTransporteDTO solicitudActual;
@@ -46,6 +53,9 @@ public class ControlMercanciaTerrestre {
     // CU-02 
     private OrdenTransporteDTO ordenPorAsignar;
     private AsignacionOrdenDTO asignacionActual;
+    
+    // CU-03
+    private AsignacionOrdenDTO asignacionEnVerificacion;
 
     public ControlMercanciaTerrestre(CoordinadorAplicacion coordinador) {
         this.coordinador = coordinador;
@@ -661,6 +671,73 @@ public class ControlMercanciaTerrestre {
             }
         }
         return false;
+    }
+    
+    // CU-03 (REGISTRAR SALIDA)
+    public void irAOrdenesListas() {
+        asignacionEnVerificacion = null;
+        coordinador.mostrarOrdenesListas(gestionSalida.consultarOrdenesListas());
+    }
+
+    public void seleccionarOrdenLista(String folio) {
+        AsignacionOrdenDTO asignacion = gestionSalida.consultarAsignacion(folio);
+        if (asignacion == null) {
+            coordinador.mostrarAdvertencia("La orden " + folio + " no tiene unidad y operador asignados.");
+            return;
+        }
+        asignacionEnVerificacion = asignacion;
+        coordinador.mostrarVerificacion(asignacion, gestionSalida.consultarHistorialCambios(folio));
+    }
+
+    public void irACambioAsignacion() {
+        try {
+            OrdenTransporteDTO orden = asignacionEnVerificacion.getOrden();
+            List<OperadorDTO> operadores = gestionSalida.consultarOperadoresDisponibles(orden);
+            List<UnidadDTO> unidades = gestionSalida.consultarUnidadesDisponibles(orden);
+            coordinador.mostrarCambioAsignacion(asignacionEnVerificacion, operadores, unidades);
+        } catch (IllegalArgumentException e) {
+            coordinador.mostrarError(e.getMessage());
+        }
+    }
+
+    public void confirmarCambioAsignacion(OperadorDTO nuevoOperador, UnidadDTO nuevaUnidad, String motivo, String observaciones) {
+        String folio = asignacionEnVerificacion.getOrden().getFolio();
+        CambioAsignacionDTO datosCambio = new CambioAsignacionDTO();
+        datosCambio.setFolioOrden(folio);
+        datosCambio.setMotivo(motivo);
+        datosCambio.setObservaciones(observaciones);
+        datosCambio.setRealizadoPor(getNombreUsuario());
+        try {
+            asignacionEnVerificacion = gestionSalida.cambiarAsignacion(asignacionEnVerificacion, nuevoOperador, nuevaUnidad, datosCambio);
+            coordinador.mostrarVerificacionActualizada(asignacionEnVerificacion, gestionSalida.consultarHistorialCambios(folio));
+        } catch (IllegalArgumentException e) {
+            coordinador.mostrarAdvertencia(e.getMessage());
+        }
+    }
+
+    public void registrarSalida(RegistroSalidaDTO registro) {
+        registro.setAsignacion(asignacionEnVerificacion);
+        registro.setRegistradoPor(getNombreUsuario());
+        try {
+            RegistroSalidaDTO registrado = gestionSalida.registrarSalida(registro);
+            asignacionEnVerificacion = null;
+            coordinador.mostrarConfirmacionSalida(registrado);
+        } catch (IllegalArgumentException e) {
+            coordinador.mostrarAdvertencia(e.getMessage());
+        }
+    }
+
+    public void regresarAVerificacion() {
+        String folio = asignacionEnVerificacion.getOrden().getFolio();
+        coordinador.mostrarVerificacion(asignacionEnVerificacion, gestionSalida.consultarHistorialCambios(folio));
+    }
+
+    public void regresarAOrdenesListas() {
+        irAOrdenesListas();
+    }
+
+    public String getNombreUsuario() {
+        return usuarioActual != null ? usuarioActual.getNombre() : "-";
     }
     
 }

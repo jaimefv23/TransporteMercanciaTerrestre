@@ -41,6 +41,7 @@ public class PantallaMenuClientes extends JFrame {
     private List<ClienteDTO> clientesActuales;
     
     private JButton btnAsignarOrdenes;
+    private JButton btnRegistrarSalida;
 
     private static final Color COLOR_FONDO = new Color(54, 54, 54);
     private static final Color COLOR_PANEL_INTERNO = new Color(42, 42, 42);
@@ -309,6 +310,28 @@ public class PantallaMenuClientes extends JFrame {
         btnAsignarOrdenes.addActionListener(this::btnAsignarOrdenesActionPerformed);
         panelPrincipal.add(btnAsignarOrdenes);
         
+        // CU-03
+        btnRegistrarSalida = new JButton("Registrar Salida") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(COLOR_NARANJA);
+                g2.fill(new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), 16, 16));
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
+        btnRegistrarSalida.setBounds(290, 445, 150, 35);
+        btnRegistrarSalida.setFont(new Font("SansSerif", Font.BOLD, 13));
+        btnRegistrarSalida.setForeground(Color.WHITE);
+        btnRegistrarSalida.setContentAreaFilled(false);
+        btnRegistrarSalida.setBorderPainted(false);
+        btnRegistrarSalida.setFocusPainted(false);
+        btnRegistrarSalida.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnRegistrarSalida.addActionListener(this::btnRegistrarSalidaActionPerformed);
+        panelPrincipal.add(btnRegistrarSalida);
+        
         setContentPane(panelPrincipal);
     }
 
@@ -354,5 +377,9 @@ public class PantallaMenuClientes extends JFrame {
     
     private void btnAsignarOrdenesActionPerformed(ActionEvent evt) {
         control.irAOrdenesPendientes();
+    }
+    
+    private void btnRegistrarSalidaActionPerformed(ActionEvent evt) {
+        control.irAOrdenesListas();
     }
 }
