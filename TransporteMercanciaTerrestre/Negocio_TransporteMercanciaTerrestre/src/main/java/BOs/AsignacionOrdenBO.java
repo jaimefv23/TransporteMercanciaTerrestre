@@ -11,6 +11,7 @@ import Entidades.Operador;
 import Entidades.OrdenTransporte;
 import Entidades.Unidad;
 import Mappers.AsignacionOrdenMapper;
+import java.time.LocalDate;
 
 /**
  *
@@ -48,6 +49,12 @@ public class AsignacionOrdenBO implements IAsignacionOrdenBO {
                 entidad.setOperador(op);
             }
         }
+        // la unidad y el operador quedan ocupados el día de salida de la orden
+        LocalDate salida = entidad.getOrden().getFechaSalida();
+        if (salida != null) {
+            entidad.getUnidad().setFechaDisponibilidad(salida.plusDays(1));
+            entidad.getOperador().setFechaDisponibilidad(salida.plusDays(1));
+        }
         return mapper.aDTO(almacen.agregarAsignacion(entidad));
     }
     
@@ -71,17 +78,22 @@ public class AsignacionOrdenBO implements IAsignacionOrdenBO {
         }
         for (AsignacionOrden existente : almacen.getAsignaciones()) {
             if (existente.getIdAsignacion().equals(asignacion.getIdAsignacion())) {
+                // el que se va queda libre para esa fecha y el nuevo queda ocupado
+                LocalDate salida = existente.getOrden().getFechaSalida();
                 for (Unidad u : almacen.getUnidades()) {
-                    if (u.getIdUnidad().equals(asignacion.getUnidad().getIdUnidad())) {
+                    if (u.getIdUnidad().equals(asignacion.getUnidad().getIdUnidad()) && u != existente.getUnidad()) {
+                        existente.getUnidad().setFechaDisponibilidad(salida);
+                        u.setFechaDisponibilidad(salida.plusDays(1));
                         existente.setUnidad(u);
                     }
                 }
                 for (Operador op : almacen.getOperadores()) {
-                    if (op.getIdOperador().equals(asignacion.getOperador().getIdOperador())) {
+                    if (op.getIdOperador().equals(asignacion.getOperador().getIdOperador()) && op != existente.getOperador()) {
+                        existente.getOperador().setFechaDisponibilidad(salida);
+                        op.setFechaDisponibilidad(salida.plusDays(1));
                         existente.setOperador(op);
                     }
                 }
-                
                 return mapper.aDTO(existente);
             }
         }

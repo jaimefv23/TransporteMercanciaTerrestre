@@ -27,22 +27,22 @@ public class GestorSalidas {
     private final IAsignacionOrdenBO asignacionBO;
     private final IRegistroSalidaBO registroSalidaBO;
 
-    public GestorSalidas() {
+    protected GestorSalidas() {
         this.ordenBO = FabricaBO.crearOrdenTransporteBO();
         this.asignacionBO = FabricaBO.crearAsignacionOrdenBO();
         this.registroSalidaBO = FabricaBO.crearRegistroSalidaBO();
     }
 
     
-    public List<OrdenTransporteDTO> consultarOrdenesListas() {
+    protected List<OrdenTransporteDTO> consultarOrdenesListas() {
         return ordenBO.consultarPorEstado(ESTADO_ASIGNADA);
     }
 
-    public AsignacionOrdenDTO consultarAsignacion(String folio) {
+    protected AsignacionOrdenDTO consultarAsignacion(String folio) {
         return asignacionBO.consultarPorFolio(folio);
     }
 
-    public RegistroSalidaDTO registrarSalida(RegistroSalidaDTO registro) {
+    protected RegistroSalidaDTO registrarSalida(RegistroSalidaDTO registro) {
         if (!validarChecklist(registro)) {
             throw new IllegalArgumentException("Debe verificar toda la información antes de registrar la salida");
         }

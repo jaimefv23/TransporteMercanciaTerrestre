@@ -15,7 +15,7 @@ import java.util.UUID;
 
 /**
  *
- * @author xRaid
+ * @author alex
  */
 public class OrdenTransporteBO implements IOrdenTransporteBO {
  
@@ -78,21 +78,30 @@ public class OrdenTransporteBO implements IOrdenTransporteBO {
         return lista;
     }
 
-    @Override
+     @Override
     public OrdenTransporteDTO actualizar(OrdenTransporteDTO orden) {
-    if (orden == null) {
+        if (orden == null) {
             throw new IllegalArgumentException("La orden no puede ser nula");
-            }
-            for (OrdenTransporte existente : almacen.getOrdenes()) {
-                if (existente.getFolio().equals(orden.getFolio())) {
-                    OrdenTransporte nueva = mapper.aEntidad(orden);
-                    existente.setEstado(nueva.getEstado());
-                    existente.setFechaSalida(nueva.getFechaSalida());
-                    existente.setImporteAutorizado(nueva.getImporteAutorizado());
-                    existente.setCondicionesAcordadas(nueva.getCondicionesAcordadas());
-                    return mapper.aDTO(existente);
+        }
+        for (OrdenTransporte existente : almacen.getOrdenes()) {
+            if (existente.getFolio().equals(orden.getFolio())) {
+                OrdenTransporte nueva = mapper.aEntidad(orden);
+                existente.setEstado(nueva.getEstado());
+                existente.setFechaSalida(nueva.getFechaSalida());
+                existente.setImporteAutorizado(nueva.getImporteAutorizado());
+                existente.setCondicionesAcordadas(nueva.getCondicionesAcordadas());
+                
+                if (existente.getIdOrdenTransporte() != null) {
+                    String folioSolicitud = existente.getIdOrdenTransporte().replace("OT-", "SOL-");
+                    for (SolicitudTransporte s : almacen.getSolicitudes()) {
+                        if (folioSolicitud.equals(s.getFolio())) {
+                            s.setEstado(existente.getEstado());
+                        }
+                    }
                 }
+                return mapper.aDTO(existente);
             }
-            throw new IllegalArgumentException("No existe la orden con folio " + orden.getFolio());    
+        }
+        throw new IllegalArgumentException("No existe la orden con folio " + orden.getFolio());
     }
 }

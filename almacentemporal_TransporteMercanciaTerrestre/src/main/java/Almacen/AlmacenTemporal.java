@@ -192,18 +192,19 @@ public class AlmacenTemporal {
 
         // libres para esa fecha, para poder hacer el cambio de operador/unidad
         unidades.add(new Unidad("UNI-A4", "Vehículo A4", torton, salida));
+        unidades.add(new Unidad("UNI-A5", "Vehículo A5", torton, salida));
+        unidades.add(new Unidad("UNI-A6", "Vehículo A6", torton, salida));
         unidades.add(new Unidad("UNI-C3", "Vehículo C3", cajaSeca, salida));
         unidades.add(new Unidad("UNI-C4", "Vehículo C4", cajaSeca, salida));
         unidades.add(new Unidad("UNI-R4", "Vehículo R4", refrigerado, salida));
         operadores.add(new Operador("OPE-007", "Diego Reyes Soto", "5 Años", 1420, salida));
         operadores.add(new Operador("OPE-008", "Martha Elena López Ruiz", "2 Años", 530, salida));
+        operadores.add(new Operador("OPE-009", "Pablo Armenta Lopez", "5 Años", 1420, salida));
+        operadores.add(new Operador("OPE-010", "Juan Pepe Aguilar", "2 Años", 530, salida));
 
-        asignacionPrueba(ordenPrueba("OT-0201", "ORD-0201", "Alejandro Efraín Ibarra Armenta", "Parque Industrial Obregón",
-                "CEDIS Hermosillo", "PC's", torton, salida, 26558.20, "Ruta A", "4.5 Hrs", true), "UNI-A1", "OPE-004");
-        asignacionPrueba(ordenPrueba("OT-0202", "ORD-0202", "Pablo", "Cd. Obregón", "Navojoa",
-                "Cajas de repuestos", cajaSeca, salida, 18900.00, "Ruta B", "1.5 Hrs", false), "UNI-C1", "OPE-001");
-        asignacionPrueba(ordenPrueba("OT-0203", "ORD-0203", "Diego", "Cd. Obregón", "Guaymas",
-                "Alimentos", refrigerado, salida, 21300.00, "Ruta A", "2 Hrs", true), "UNI-R1", "OPE-007");
+        asignacionPrueba(ordenPrueba("OT-0201", "ORD-0201", "Alejandro Efraín Ibarra Armenta", "Navojoa", "Agua Prieta", "PC's", torton, salida, 26558.20, "Ruta A", "4.5 Hrs", true), "UNI-A1", "OPE-004");
+        asignacionPrueba(ordenPrueba("OT-0202", "ORD-0202", "Pablo", "Cd. Obregón", "Navojoa", "Cajas de repuestos", cajaSeca, salida, 18900.00, "Ruta B", "1.5 Hrs", false), "UNI-C1", "OPE-001");
+        asignacionPrueba(ordenPrueba("OT-0203", "ORD-0203", "Diego", "Cd. Obregón", "Guaymas", "Alimentos", refrigerado, salida, 21300.00, "Ruta A", "2 Hrs", true), "UNI-R1", "OPE-007");
     }
 
     private void asignacionPrueba(OrdenTransporte orden, String idUnidad, String idOperador) {
@@ -212,13 +213,16 @@ public class AlmacenTemporal {
         AsignacionOrden asignacion = new AsignacionOrden();
         asignacion.setOrden(orden);
         asignacion.setFechaAsignacion(LocalDate.now().minusDays(1));
+        // la unidad y el operador quedan ocupados el día de salida (igual que en AsignacionOrdenBO)
         for (Unidad u : unidades) {
             if (u.getIdUnidad().equals(idUnidad)) {
+                u.setFechaDisponibilidad(orden.getFechaSalida().plusDays(1));
                 asignacion.setUnidad(u);
             }
         }
         for (Operador op : operadores) {
             if (op.getIdOperador().equals(idOperador)) {
+                op.setFechaDisponibilidad(orden.getFechaSalida().plusDays(1));
                 asignacion.setOperador(op);
             }
         }

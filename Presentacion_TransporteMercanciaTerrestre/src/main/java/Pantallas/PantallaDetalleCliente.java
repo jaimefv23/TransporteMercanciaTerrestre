@@ -250,7 +250,7 @@ public class PantallaDetalleCliente extends JFrame {
                 folioAMostrar(sol),
                 fecha,
                 trayecto,
-                sol.getEstado(),
+                sol.getEstado() != null ? sol.getEstado().replace('_', ' ') : "-",
                 mercancia
             };
             modeloTabla.addRow(tablita);
@@ -259,7 +259,9 @@ public class PantallaDetalleCliente extends JFrame {
     
     private String folioAMostrar(SolicitudTransporteDTO sol) {
         String folio = sol.getFolio();
-         if (folio != null && "CREADA".equals(sol.getEstado())) {
+        String estado = sol.getEstado();
+        
+        if (folio != null && ("CREADA".equals(estado) || "ASIGNADA".equals(estado) || "EN_CAMINO".equals(estado))) {
             return folio.replace("SOL-", "ORD-");
         }
         return folio;

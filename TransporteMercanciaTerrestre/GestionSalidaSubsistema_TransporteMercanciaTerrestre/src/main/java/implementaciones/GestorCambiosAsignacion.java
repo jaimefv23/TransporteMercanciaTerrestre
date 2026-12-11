@@ -35,19 +35,19 @@ public class GestorCambiosAsignacion {
     private List<OperadorDTO> operadores = new ArrayList<>();
     private List<UnidadDTO> unidades = new ArrayList<>();
 
-    public GestorCambiosAsignacion() {
+    protected GestorCambiosAsignacion() {
         this.cambioBO = FabricaBO.crearCambioAsignacionBO();
         this.asignacionBO = FabricaBO.crearAsignacionOrdenBO();
         this.operadorBO = FabricaBO.crearOperadorBO();
         this.unidadBO = FabricaBO.crearUnidadBO();
     }
 
-    public List<CambioAsignacionDTO> consultarHistorialCambios(String folio) {
+    protected List<CambioAsignacionDTO> consultarHistorialCambios(String folio) {
         return cambioBO.consultarPorFolio(folio);
     }
 
     // solo los operadores libres para la fecha de salida de la orden
-    public List<OperadorDTO> consultarOperadoresDisponibles(OrdenTransporteDTO orden) {
+    protected List<OperadorDTO> consultarOperadoresDisponibles(OrdenTransporteDTO orden) {
         operadores = new ArrayList<>();
         for (OperadorDTO operador : operadorBO.consultarTodos()) {
             calcularDisponibilidad(operador, orden.getFechaSalida());
@@ -59,7 +59,7 @@ public class GestorCambiosAsignacion {
     }
 
     // solo las unidades del tipo de la orden y libres para su fecha de salida
-    public List<UnidadDTO> consultarUnidadesDisponibles(OrdenTransporteDTO orden) {
+    protected List<UnidadDTO> consultarUnidadesDisponibles(OrdenTransporteDTO orden) {
         unidades = new ArrayList<>();
         for (UnidadDTO unidad : unidadBO.consultarPorTipo(orden.getTipoUnidad())) {
             calcularDisponibilidad(unidad, orden.getFechaSalida());
@@ -70,7 +70,7 @@ public class GestorCambiosAsignacion {
         return unidades;
     }
 
-    public AsignacionOrdenDTO cambiarAsignacion(AsignacionOrdenDTO asignacion, OperadorDTO nuevoOperador,
+    protected AsignacionOrdenDTO cambiarAsignacion(AsignacionOrdenDTO asignacion, OperadorDTO nuevoOperador,
             UnidadDTO nuevaUnidad, CambioAsignacionDTO datosCambio) {
         if (nuevoOperador == null && nuevaUnidad == null) {
             throw new IllegalArgumentException("Debe elegir un nuevo operador o unidad");
