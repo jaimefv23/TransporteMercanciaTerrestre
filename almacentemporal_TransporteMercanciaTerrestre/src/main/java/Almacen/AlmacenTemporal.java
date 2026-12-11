@@ -139,7 +139,8 @@ public class AlmacenTemporal {
         unidades.add(new Unidad("UNI-A3", "Vehículo A3", torton, salida.plusDays(2)));
         unidades.add(new Unidad("UNI-B1", "Vehículo B1", torton, salida));
         unidades.add(new Unidad("UNI-B2", "Vehículo B2", torton, salida.plusDays(3)));
-        unidades.add(new Unidad("UNI-B3", "Vehículo B3", torton, salida.minusDays(2)));
+  
+        unidades.add(new Unidad("UNI-C1", "Vehículo C1", torton, salida.plusDays(2)));
         unidades.add(new Unidad("UNI-C1", "Vehículo C1", cajaSeca, salida));
         unidades.add(new Unidad("UNI-C2", "Vehículo C2", cajaSeca, salida.plusDays(1)));
         unidades.add(new Unidad("UNI-R1", "Vehículo R1", refrigerado, salida));

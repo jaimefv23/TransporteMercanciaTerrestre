@@ -7,6 +7,7 @@ package Pantallas;
 import java.util.List;
 import Control.ControlMercanciaTerrestre;
 import DTOS.ClienteDTO;
+import DTOS.OrdenTransporteDTO;
 import DTOS.SolicitudTransporteDTO;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -242,8 +243,8 @@ public class PantallaDetalleCliente extends JFrame {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         for (SolicitudTransporteDTO sol : solicitudes) {
-            String fecha = sol.getFechaCarga() != null ? sol.getFechaCarga().format(formatter) : "-";
-            String trayecto = (sol.getOrigen() != null && sol.getDestino() != null)
+            String fecha = sol.getFechaCarga()!= null ? sol.getFechaEntrega().format(formatter) : "-";
+            String trayecto = (sol.getOrigen().getCiudad() != null && sol.getDestino().getCiudad() != null)
                     ? sol.getOrigen().getCiudad() + " - " + sol.getDestino().getCiudad() : "-";
             String mercancia = sol.getMercancias().isEmpty() ? "-" : sol.getMercancias().get(0).getNombre();
             Object[] tablita = {
@@ -259,7 +260,8 @@ public class PantallaDetalleCliente extends JFrame {
     
     private String folioAMostrar(SolicitudTransporteDTO sol) {
         String folio = sol.getFolio();
-         if (folio != null && "CREADA".equals(sol.getEstado())) {
+        String estado = sol.getEstado();
+        if (folio != null && ("CREADA".equals(estado) || "ASIGNADA".equals(estado))) {
             return folio.replace("SOL-", "ORD-");
         }
         return folio;
